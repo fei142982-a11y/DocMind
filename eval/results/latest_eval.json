@@ -1,0 +1,2572 @@
+{
+  "ablation": [
+    {
+      "label": "Baseline: 固定字符切分 + 纯向量",
+      "mode": "vector_only",
+      "answerable_count": 85,
+      "strict_recall_at_5": 85.88,
+      "strict_hits": 73,
+      "doc_recall_at_5": 91.76,
+      "doc_hits": 78,
+      "mrr_at_5": 0.85,
+      "avg_latency_ms": 17.97,
+      "avg_answerable_top1_score": 0.6411,
+      "avg_unanswerable_top1_score": 0.478,
+      "by_category": {
+        "exact_term": {
+          "total": 20,
+          "strict_recall_at_5": 90.0,
+          "doc_recall_at_5": 100.0
+        },
+        "table_and_code": {
+          "total": 20,
+          "strict_recall_at_5": 95.0,
+          "doc_recall_at_5": 95.0
+        },
+        "semantic_paraphrase": {
+          "total": 25,
+          "strict_recall_at_5": 96.0,
+          "doc_recall_at_5": 96.0
+        },
+        "multi_hop": {
+          "total": 20,
+          "strict_recall_at_5": 60.0,
+          "doc_recall_at_5": 75.0
+        }
+      },
+      "sample_misses": [
+        {
+          "id": "Q008",
+          "category": "exact_term",
+          "question": "FastAPI 返回 SSE 流式响应时为什么要设置 X-Accel-Buffering: no？",
+          "expected_files": [
+            "04_fastapi_sse_engineering.md"
+          ],
+          "got_files": [
+            "04_fastapi_sse_engineering.md",
+            "10_incident_postmortems_2026.md",
+            "04_fastapi_sse_engineering.md",
+            "03_redis_cache_architecture.md",
+            "01_api_gateway_rate_limit.md"
+          ],
+          "top_score": 0.681996
+        },
+        {
+          "id": "Q013",
+          "category": "exact_term",
+          "question": "RAG 工程规范里 RERANK_MIN_SCORE 默认阈值是多少，用来解决什么问题？",
+          "expected_files": [
+            "07_rag_engineering_evaluation.md"
+          ],
+          "got_files": [
+            "07_rag_engineering_evaluation.md",
+            "03_redis_cache_architecture.md",
+            "07_rag_engineering_evaluation.md",
+            "02_postgresql_pgvector_tuning.md",
+            "02_postgresql_pgvector_tuning.md"
+          ],
+          "top_score": 0.528637
+        },
+        {
+          "id": "Q037",
+          "category": "table_and_code",
+          "question": "触发生产一键回滚的 5xx 错误率红线、P99 延迟红线和执行时效分别是多少？",
+          "expected_files": [
+            "11_release_approval_policy.pdf"
+          ],
+          "got_files": [
+            "07_rag_engineering_evaluation.md",
+            "07_rag_engineering_evaluation.md",
+            "06_observability_sla_oncall.md",
+            "01_api_gateway_rate_limit.md",
+            "02_postgresql_pgvector_tuning.md"
+          ],
+          "top_score": 0.532006
+        },
+        {
+          "id": "Q062",
+          "category": "semantic_paraphrase",
+          "question": "不小心把 .env 里的真实大模型 API Key 推到私有 Git 仓库了，多长时间内必须处理？",
+          "expected_files": [
+            "11_release_approval_policy.pdf"
+          ],
+          "got_files": [
+            "03_redis_cache_architecture.md",
+            "03_redis_cache_architecture.md",
+            "03_redis_cache_architecture.md",
+            "02_postgresql_pgvector_tuning.md",
+            "10_incident_postmortems_2026.md"
+          ],
+          "top_score": 0.588265
+        },
+        {
+          "id": "Q069",
+          "category": "multi_hop",
+          "question": "当网关在交易高峰报 ERR_GW_5040 并且定位到是 P0 级别事故时，值班响应 SLA 和发版回滚红线分别要求几分钟内动作？",
+          "expected_files": [
+            "01_api_gateway_rate_limit.md",
+            "06_observability_sla_oncall.md",
+            "11_release_approval_policy.pdf"
+          ],
+          "got_files": [
+            "06_observability_sla_oncall.md",
+            "01_api_gateway_rate_limit.md",
+            "01_api_gateway_rate_limit.md",
+            "06_observability_sla_oncall.md",
+            "01_api_gateway_rate_limit.md"
+          ],
+          "top_score": 0.657969
+        },
+        {
+          "id": "Q073",
+          "category": "multi_hop",
+          "question": "订单支付模块使用 Redis 做防重锁时，应该部署在哪类 Redis 集群上，以及释放锁要用什么方式？",
+          "expected_files": [
+            "03_redis_cache_architecture.md",
+            "08_order_payment_reconciliation.md"
+          ],
+          "got_files": [
+            "03_redis_cache_architecture.md",
+            "03_redis_cache_architecture.md",
+            "03_redis_cache_architecture.md",
+            "09_frontend_auth_security.md",
+            "03_redis_cache_architecture.md"
+          ],
+          "top_score": 0.710234
+        },
+        {
+          "id": "Q075",
+          "category": "multi_hop",
+          "question": "结合网关规范和链路追踪手册，HTTP 入口缺失 traceparent 时网关会怎么做？",
+          "expected_files": [
+            "01_api_gateway_rate_limit.md",
+            "06_observability_sla_oncall.md"
+          ],
+          "got_files": [
+            "06_observability_sla_oncall.md",
+            "06_observability_sla_oncall.md",
+            "02_postgresql_pgvector_tuning.md",
+            "01_api_gateway_rate_limit.md",
+            "05_kubernetes_troubleshooting_runbook.md"
+          ],
+          "top_score": 0.648309
+        },
+        {
+          "id": "Q078",
+          "category": "multi_hop",
+          "question": "前端消费 FastAPI SSE 流式回答时，前后端各自要做什么防止代理缓冲和连接泄露？",
+          "expected_files": [
+            "04_fastapi_sse_engineering.md",
+            "09_frontend_auth_security.md"
+          ],
+          "got_files": [
+            "04_fastapi_sse_engineering.md",
+            "04_fastapi_sse_engineering.md",
+            "04_fastapi_sse_engineering.md",
+            "02_postgresql_pgvector_tuning.md",
+            "10_incident_postmortems_2026.md"
+          ],
+          "top_score": 0.654437
+        },
+        {
+          "id": "Q079",
+          "category": "multi_hop",
+          "question": "如果新人不小心把生产 API Key 提交到了 Git 仓库，依据发版规范和数据安全白皮书，该密钥属于什么安全等级、需要在多久内完成轮换？",
+          "expected_files": [
+            "11_release_approval_policy.pdf",
+            "12_data_security_classification.pdf"
+          ],
+          "got_files": [
+            "11_release_approval_policy.pdf",
+            "09_frontend_auth_security.md",
+            "03_redis_cache_architecture.md",
+            "11_release_approval_policy.pdf",
+            "03_redis_cache_architecture.md"
+          ],
+          "top_score": 0.694372
+        },
+        {
+          "id": "Q080",
+          "category": "multi_hop",
+          "question": "FastAPI 服务在 K8s 上做滚动发布时，就绪探针和 preStop 钩子怎么配合才能保证 0 条 502？",
+          "expected_files": [
+            "04_fastapi_sse_engineering.md",
+            "05_kubernetes_troubleshooting_runbook.md"
+          ],
+          "got_files": [
+            "10_incident_postmortems_2026.md",
+            "05_kubernetes_troubleshooting_runbook.md",
+            "05_kubernetes_troubleshooting_runbook.md",
+            "04_fastapi_sse_engineering.md",
+            "02_postgresql_pgvector_tuning.md"
+          ],
+          "top_score": 0.633638
+        }
+      ]
+    },
+    {
+      "label": "结构感知分块 + 纯向量 (pgvector)",
+      "mode": "vector_only",
+      "answerable_count": 85,
+      "strict_recall_at_5": 82.35,
+      "strict_hits": 70,
+      "doc_recall_at_5": 88.24,
+      "doc_hits": 75,
+      "mrr_at_5": 0.848,
+      "avg_latency_ms": 18.22,
+      "avg_answerable_top1_score": 0.6576,
+      "avg_unanswerable_top1_score": 0.4795,
+      "by_category": {
+        "exact_term": {
+          "total": 20,
+          "strict_recall_at_5": 90.0,
+          "doc_recall_at_5": 95.0
+        },
+        "table_and_code": {
+          "total": 20,
+          "strict_recall_at_5": 100.0,
+          "doc_recall_at_5": 100.0
+        },
+        "semantic_paraphrase": {
+          "total": 25,
+          "strict_recall_at_5": 92.0,
+          "doc_recall_at_5": 96.0
+        },
+        "multi_hop": {
+          "total": 20,
+          "strict_recall_at_5": 45.0,
+          "doc_recall_at_5": 60.0
+        }
+      },
+      "sample_misses": [
+        {
+          "id": "Q003",
+          "category": "exact_term",
+          "question": "返回 ERR_GW_4018 通常是由什么配置或缓存问题导致的？",
+          "expected_files": [
+            "01_api_gateway_rate_limit.md"
+          ],
+          "got_files": [
+            "05_kubernetes_troubleshooting_runbook.md",
+            "05_kubernetes_troubleshooting_runbook.md",
+            "05_kubernetes_troubleshooting_runbook.md",
+            "05_kubernetes_troubleshooting_runbook.md",
+            "05_kubernetes_troubleshooting_runbook.md"
+          ],
+          "top_score": 0.629243
+        },
+        {
+          "id": "Q016",
+          "category": "exact_term",
+          "question": "INC-2026-0318 故障发生的原因和影响面是什么？",
+          "expected_files": [
+            "10_incident_postmortems_2026.md"
+          ],
+          "got_files": [
+            "10_incident_postmortems_2026.md",
+            "10_incident_postmortems_2026.md",
+            "10_incident_postmortems_2026.md",
+            "05_kubernetes_troubleshooting_runbook.md",
+            "05_kubernetes_troubleshooting_runbook.md"
+          ],
+          "top_score": 0.585472
+        },
+        {
+          "id": "Q043",
+          "category": "semantic_paraphrase",
+          "question": "线上给已有大表建 pgvector 向量索引时，怎么防止锁表影响线上写业务并且加速构图？",
+          "expected_files": [
+            "02_postgresql_pgvector_tuning.md"
+          ],
+          "got_files": [
+            "02_postgresql_pgvector_tuning.md",
+            "10_incident_postmortems_2026.md",
+            "07_rag_engineering_evaluation.md",
+            "10_incident_postmortems_2026.md",
+            "02_postgresql_pgvector_tuning.md"
+          ],
+          "top_score": 0.593705
+        },
+        {
+          "id": "Q062",
+          "category": "semantic_paraphrase",
+          "question": "不小心把 .env 里的真实大模型 API Key 推到私有 Git 仓库了，多长时间内必须处理？",
+          "expected_files": [
+            "11_release_approval_policy.pdf"
+          ],
+          "got_files": [
+            "03_redis_cache_architecture.md",
+            "03_redis_cache_architecture.md",
+            "03_redis_cache_architecture.md",
+            "05_kubernetes_troubleshooting_runbook.md",
+            "10_incident_postmortems_2026.md"
+          ],
+          "top_score": 0.595528
+        },
+        {
+          "id": "Q066",
+          "category": "multi_hop",
+          "question": "对比 Redis 缓存击穿治理方案与 PostgreSQL 连接池耗尽故障复盘（INC-2026-0318）中的应急止血措施。",
+          "expected_files": [
+            "03_redis_cache_architecture.md",
+            "10_incident_postmortems_2026.md"
+          ],
+          "got_files": [
+            "03_redis_cache_architecture.md",
+            "03_redis_cache_architecture.md",
+            "03_redis_cache_architecture.md",
+            "10_incident_postmortems_2026.md",
+            "03_redis_cache_architecture.md"
+          ],
+          "top_score": 0.725477
+        },
+        {
+          "id": "Q069",
+          "category": "multi_hop",
+          "question": "当网关在交易高峰报 ERR_GW_5040 并且定位到是 P0 级别事故时，值班响应 SLA 和发版回滚红线分别要求几分钟内动作？",
+          "expected_files": [
+            "01_api_gateway_rate_limit.md",
+            "06_observability_sla_oncall.md",
+            "11_release_approval_policy.pdf"
+          ],
+          "got_files": [
+            "06_observability_sla_oncall.md",
+            "06_observability_sla_oncall.md",
+            "01_api_gateway_rate_limit.md",
+            "01_api_gateway_rate_limit.md",
+            "10_incident_postmortems_2026.md"
+          ],
+          "top_score": 0.707996
+        },
+        {
+          "id": "Q071",
+          "category": "multi_hop",
+          "question": "在 DocMind 的 Redis 缓存设计中，Embedding 缓存和检索结果缓存的 TTL 分别是多久，且 RAG 规范对开启缓存后的 50 并发 P95 延迟门槛是多少？",
+          "expected_files": [
+            "03_redis_cache_architecture.md",
+            "07_rag_engineering_evaluation.md"
+          ],
+          "got_files": [
+            "03_redis_cache_architecture.md",
+            "10_incident_postmortems_2026.md",
+            "03_redis_cache_architecture.md",
+            "03_redis_cache_architecture.md",
+            "03_redis_cache_architecture.md"
+          ],
+          "top_score": 0.674617
+        },
+        {
+          "id": "Q072",
+          "category": "multi_hop",
+          "question": "结合 K8s 排障手册与发版审批规范，灰度发布期间如果 Pod 出现 Exit Code 137 应该如何处理？",
+          "expected_files": [
+            "05_kubernetes_troubleshooting_runbook.md",
+            "11_release_approval_policy.pdf"
+          ],
+          "got_files": [
+            "05_kubernetes_troubleshooting_runbook.md",
+            "05_kubernetes_troubleshooting_runbook.md",
+            "05_kubernetes_troubleshooting_runbook.md",
+            "05_kubernetes_troubleshooting_runbook.md",
+            "05_kubernetes_troubleshooting_runbook.md"
+          ],
+          "top_score": 0.690036
+        },
+        {
+          "id": "Q074",
+          "category": "multi_hop",
+          "question": "对比 INC-2026-0604 缓存击穿复盘与 Redis 规范，该故障漏掉了哪两项核心防击穿和防雪崩配置？",
+          "expected_files": [
+            "03_redis_cache_architecture.md",
+            "10_incident_postmortems_2026.md"
+          ],
+          "got_files": [
+            "03_redis_cache_architecture.md",
+            "03_redis_cache_architecture.md",
+            "03_redis_cache_architecture.md",
+            "03_redis_cache_architecture.md",
+            "03_redis_cache_architecture.md"
+          ],
+          "top_score": 0.763788
+        },
+        {
+          "id": "Q075",
+          "category": "multi_hop",
+          "question": "结合网关规范和链路追踪手册，HTTP 入口缺失 traceparent 时网关会怎么做？",
+          "expected_files": [
+            "01_api_gateway_rate_limit.md",
+            "06_observability_sla_oncall.md"
+          ],
+          "got_files": [
+            "06_observability_sla_oncall.md",
+            "01_api_gateway_rate_limit.md",
+            "01_api_gateway_rate_limit.md",
+            "06_observability_sla_oncall.md",
+            "02_postgresql_pgvector_tuning.md"
+          ],
+          "top_score": 0.673743
+        }
+      ]
+    },
+    {
+      "label": "结构感知分块 + 纯 BM25",
+      "mode": "bm25_only",
+      "answerable_count": 85,
+      "strict_recall_at_5": 98.82,
+      "strict_hits": 84,
+      "doc_recall_at_5": 100.0,
+      "doc_hits": 85,
+      "mrr_at_5": 0.9588,
+      "avg_latency_ms": 8.63,
+      "avg_answerable_top1_score": 27.0797,
+      "avg_unanswerable_top1_score": 5.5705,
+      "by_category": {
+        "exact_term": {
+          "total": 20,
+          "strict_recall_at_5": 100.0,
+          "doc_recall_at_5": 100.0
+        },
+        "table_and_code": {
+          "total": 20,
+          "strict_recall_at_5": 100.0,
+          "doc_recall_at_5": 100.0
+        },
+        "semantic_paraphrase": {
+          "total": 25,
+          "strict_recall_at_5": 100.0,
+          "doc_recall_at_5": 100.0
+        },
+        "multi_hop": {
+          "total": 20,
+          "strict_recall_at_5": 95.0,
+          "doc_recall_at_5": 100.0
+        }
+      },
+      "sample_misses": [
+        {
+          "id": "Q069",
+          "category": "multi_hop",
+          "question": "当网关在交易高峰报 ERR_GW_5040 并且定位到是 P0 级别事故时，值班响应 SLA 和发版回滚红线分别要求几分钟内动作？",
+          "expected_files": [
+            "01_api_gateway_rate_limit.md",
+            "06_observability_sla_oncall.md",
+            "11_release_approval_policy.pdf"
+          ],
+          "got_files": [
+            "06_observability_sla_oncall.md",
+            "01_api_gateway_rate_limit.md",
+            "06_observability_sla_oncall.md",
+            "10_incident_postmortems_2026.md",
+            "11_release_approval_policy.pdf"
+          ],
+          "top_score": 18.3818
+        }
+      ]
+    },
+    {
+      "label": "结构感知分块 + Hybrid RRF",
+      "mode": "hybrid_rrf",
+      "answerable_count": 85,
+      "strict_recall_at_5": 94.12,
+      "strict_hits": 80,
+      "doc_recall_at_5": 98.82,
+      "doc_hits": 84,
+      "mrr_at_5": 0.949,
+      "avg_latency_ms": 19.82,
+      "avg_answerable_top1_score": 0.0326,
+      "avg_unanswerable_top1_score": 0.0298,
+      "by_category": {
+        "exact_term": {
+          "total": 20,
+          "strict_recall_at_5": 95.0,
+          "doc_recall_at_5": 100.0
+        },
+        "table_and_code": {
+          "total": 20,
+          "strict_recall_at_5": 100.0,
+          "doc_recall_at_5": 100.0
+        },
+        "semantic_paraphrase": {
+          "total": 25,
+          "strict_recall_at_5": 96.0,
+          "doc_recall_at_5": 100.0
+        },
+        "multi_hop": {
+          "total": 20,
+          "strict_recall_at_5": 85.0,
+          "doc_recall_at_5": 95.0
+        }
+      },
+      "sample_misses": [
+        {
+          "id": "Q016",
+          "category": "exact_term",
+          "question": "INC-2026-0318 故障发生的原因和影响面是什么？",
+          "expected_files": [
+            "10_incident_postmortems_2026.md"
+          ],
+          "got_files": [
+            "10_incident_postmortems_2026.md",
+            "10_incident_postmortems_2026.md",
+            "05_kubernetes_troubleshooting_runbook.md",
+            "06_observability_sla_oncall.md",
+            "05_kubernetes_troubleshooting_runbook.md"
+          ],
+          "top_score": 0.032522
+        },
+        {
+          "id": "Q043",
+          "category": "semantic_paraphrase",
+          "question": "线上给已有大表建 pgvector 向量索引时，怎么防止锁表影响线上写业务并且加速构图？",
+          "expected_files": [
+            "02_postgresql_pgvector_tuning.md"
+          ],
+          "got_files": [
+            "02_postgresql_pgvector_tuning.md",
+            "02_postgresql_pgvector_tuning.md",
+            "10_incident_postmortems_2026.md",
+            "10_incident_postmortems_2026.md",
+            "03_redis_cache_architecture.md"
+          ],
+          "top_score": 0.032522
+        },
+        {
+          "id": "Q066",
+          "category": "multi_hop",
+          "question": "对比 Redis 缓存击穿治理方案与 PostgreSQL 连接池耗尽故障复盘（INC-2026-0318）中的应急止血措施。",
+          "expected_files": [
+            "03_redis_cache_architecture.md",
+            "10_incident_postmortems_2026.md"
+          ],
+          "got_files": [
+            "10_incident_postmortems_2026.md",
+            "10_incident_postmortems_2026.md",
+            "03_redis_cache_architecture.md",
+            "03_redis_cache_architecture.md",
+            "02_postgresql_pgvector_tuning.md"
+          ],
+          "top_score": 0.031754
+        },
+        {
+          "id": "Q069",
+          "category": "multi_hop",
+          "question": "当网关在交易高峰报 ERR_GW_5040 并且定位到是 P0 级别事故时，值班响应 SLA 和发版回滚红线分别要求几分钟内动作？",
+          "expected_files": [
+            "01_api_gateway_rate_limit.md",
+            "06_observability_sla_oncall.md",
+            "11_release_approval_policy.pdf"
+          ],
+          "got_files": [
+            "06_observability_sla_oncall.md",
+            "06_observability_sla_oncall.md",
+            "10_incident_postmortems_2026.md",
+            "01_api_gateway_rate_limit.md",
+            "01_api_gateway_rate_limit.md"
+          ],
+          "top_score": 0.032522
+        },
+        {
+          "id": "Q084",
+          "category": "multi_hop",
+          "question": "前端工作台做高危操作（如删除知识库）时，前后端鉴权和缓存版本管理分别要执行什么机制？",
+          "expected_files": [
+            "03_redis_cache_architecture.md",
+            "09_frontend_auth_security.md"
+          ],
+          "got_files": [
+            "09_frontend_auth_security.md",
+            "09_frontend_auth_security.md",
+            "03_redis_cache_architecture.md",
+            "03_redis_cache_architecture.md",
+            "02_postgresql_pgvector_tuning.md"
+          ],
+          "top_score": 0.032266
+        }
+      ]
+    },
+    {
+      "label": "DocMind: 结构分块 + Hybrid RRF + Rerank",
+      "mode": "hybrid_rerank",
+      "answerable_count": 85,
+      "strict_recall_at_5": 96.47,
+      "strict_hits": 82,
+      "doc_recall_at_5": 98.82,
+      "doc_hits": 84,
+      "mrr_at_5": 0.9412,
+      "avg_latency_ms": 1961.85,
+      "avg_answerable_top1_score": 0.9553,
+      "avg_unanswerable_top1_score": 0.0383,
+      "by_category": {
+        "exact_term": {
+          "total": 20,
+          "strict_recall_at_5": 95.0,
+          "doc_recall_at_5": 100.0
+        },
+        "table_and_code": {
+          "total": 20,
+          "strict_recall_at_5": 100.0,
+          "doc_recall_at_5": 100.0
+        },
+        "semantic_paraphrase": {
+          "total": 25,
+          "strict_recall_at_5": 100.0,
+          "doc_recall_at_5": 100.0
+        },
+        "multi_hop": {
+          "total": 20,
+          "strict_recall_at_5": 90.0,
+          "doc_recall_at_5": 95.0
+        }
+      },
+      "sample_misses": [
+        {
+          "id": "Q016",
+          "category": "exact_term",
+          "question": "INC-2026-0318 故障发生的原因和影响面是什么？",
+          "expected_files": [
+            "10_incident_postmortems_2026.md"
+          ],
+          "got_files": [
+            "10_incident_postmortems_2026.md",
+            "11_release_approval_policy.pdf",
+            "10_incident_postmortems_2026.md",
+            "10_incident_postmortems_2026.md",
+            "06_observability_sla_oncall.md"
+          ],
+          "top_score": 0.929955
+        },
+        {
+          "id": "Q069",
+          "category": "multi_hop",
+          "question": "当网关在交易高峰报 ERR_GW_5040 并且定位到是 P0 级别事故时，值班响应 SLA 和发版回滚红线分别要求几分钟内动作？",
+          "expected_files": [
+            "01_api_gateway_rate_limit.md",
+            "06_observability_sla_oncall.md",
+            "11_release_approval_policy.pdf"
+          ],
+          "got_files": [
+            "06_observability_sla_oncall.md",
+            "06_observability_sla_oncall.md",
+            "10_incident_postmortems_2026.md",
+            "11_release_approval_policy.pdf",
+            "10_incident_postmortems_2026.md"
+          ],
+          "top_score": 0.998166
+        },
+        {
+          "id": "Q084",
+          "category": "multi_hop",
+          "question": "前端工作台做高危操作（如删除知识库）时，前后端鉴权和缓存版本管理分别要执行什么机制？",
+          "expected_files": [
+            "03_redis_cache_architecture.md",
+            "09_frontend_auth_security.md"
+          ],
+          "got_files": [
+            "09_frontend_auth_security.md",
+            "09_frontend_auth_security.md",
+            "03_redis_cache_architecture.md",
+            "03_redis_cache_architecture.md",
+            "09_frontend_auth_security.md"
+          ],
+          "top_score": 0.50601
+        }
+      ]
+    }
+  ],
+  "e2e": {
+    "total_evaluated": 100,
+    "answerable_evaluated": 85,
+    "unanswerable_evaluated": 15,
+    "agentic_strict_recall_at_5": 92.94,
+    "multi_hop_decomposed_rate": 95.0,
+    "multi_hop_agentic_recall_at_5": 80.0,
+    "unanswerable_refusal_accuracy": 100.0,
+    "unanswerable_refused_count": 15,
+    "false_refusal_rate": 2.35,
+    "false_refusal_count": 2,
+    "citation_grounding_rate": 100.0,
+    "avg_faithfulness": 0.9199,
+    "avg_correctness": 0.9159,
+    "avg_e2e_latency_ms": 11218.6,
+    "details": [
+      {
+        "id": "Q001",
+        "category": "exact_term",
+        "unanswerable": false,
+        "question": "网关报 ERR_GW_4291 错误码是什么原因，应急放宽限流用什么命令？",
+        "intent": "multi_hop",
+        "refused": false,
+        "cited_indices": [
+          5,
+          1,
+          2,
+          3
+        ],
+        "invalid_citations_removed": [],
+        "top1_rerank": 0.992143,
+        "total_ms": 12068.85,
+        "faithfulness": 0.95,
+        "correctness": 0.95,
+        "judge_reason": "回答准确覆盖了 ERR_GW_4291 的限流原因与 nebula-ctl 带 ttl 临时提额命令，仅命令示例中的 route、reason 等参数细节在证据片段中被截断、无法完全核实。",
+        "agentic_strict_hit": true,
+        "agentic_doc_hit": true
+      },
+      {
+        "id": "Q002",
+        "category": "exact_term",
+        "unanswerable": false,
+        "question": "ERR_GW_5032 错误码在什么条件下会触发，熔断窗口默认多少秒？",
+        "intent": "single_hop",
+        "refused": false,
+        "cited_indices": [
+          1
+        ],
+        "invalid_citations_removed": [],
+        "top1_rerank": 0.935663,
+        "total_ms": 10213.58,
+        "faithfulness": 1.0,
+        "correctness": 1.0,
+        "judge_reason": "回答完整准确覆盖了触发条件（Open/Half-Open 拒绝态、10s 内 5xx 比例超 30%）与默认熔断窗口 30 秒，且全部有据于证据片段[1]。",
+        "agentic_strict_hit": true,
+        "agentic_doc_hit": true
+      },
+      {
+        "id": "Q003",
+        "category": "exact_term",
+        "unanswerable": false,
+        "question": "返回 ERR_GW_4018 通常是由什么配置或缓存问题导致的？",
+        "intent": "single_hop",
+        "refused": false,
+        "cited_indices": [
+          1
+        ],
+        "invalid_citations_removed": [],
+        "top1_rerank": 0.873445,
+        "total_ms": 9116.63,
+        "faithfulness": 1.0,
+        "correctness": 1.0,
+        "judge_reason": "回答准确复述了证据中 ERR_GW_4018 的触发原因与两类常见根因，与标准参考答案完全一致，无幻觉。",
+        "agentic_strict_hit": true,
+        "agentic_doc_hit": true
+      },
+      {
+        "id": "Q004",
+        "category": "exact_term",
+        "unanswerable": false,
+        "question": "ERR_GW_5040 对应的 HTTP 状态码和默认超时上限是多少？",
+        "intent": "single_hop",
+        "refused": false,
+        "cited_indices": [
+          1
+        ],
+        "invalid_citations_removed": [],
+        "top1_rerank": 0.991843,
+        "total_ms": 9394.92,
+        "faithfulness": 0.5,
+        "correctness": 0.5,
+        "judge_reason": "HTTP 504 与触发原因有证据支持，但“默认超时上限 8000ms”在检索片段中无任何依据，属超出证据的数值；参考答案中的 8000ms 要点虽被答出，但缺乏证据支撑。",
+        "agentic_strict_hit": true,
+        "agentic_doc_hit": true
+      },
+      {
+        "id": "Q005",
+        "category": "exact_term",
+        "unanswerable": false,
+        "question": "pgvector 0.8 多租户过滤为什么要设置 hnsw.iterative_scan 为 relaxed_order？",
+        "intent": "single_hop",
+        "refused": false,
+        "cited_indices": [
+          1,
+          2
+        ],
+        "invalid_citations_removed": [],
+        "top1_rerank": 0.996635,
+        "total_ms": 9853.08,
+        "faithfulness": 0.85,
+        "correctness": 0.9,
+        "judge_reason": "核心结论与证据一致，但回答中 SET LOCAL hnsw.iterative_scan='relaxed_order' 及 ef_search=64 的具体写法在证据片段中未出现，属轻微超出证据。",
+        "agentic_strict_hit": true,
+        "agentic_doc_hit": true
+      },
+      {
+        "id": "Q006",
+        "category": "exact_term",
+        "unanswerable": false,
+        "question": "PostgreSQL 规范中 idle_in_transaction_session_timeout 和 superuser_reserved_connections 分别配多少？",
+        "intent": "multi_hop",
+        "refused": false,
+        "cited_indices": [
+          1
+        ],
+        "invalid_citations_removed": [],
+        "top1_rerank": 0.983399,
+        "total_ms": 9552.96,
+        "faithfulness": 1.0,
+        "correctness": 1.0,
+        "judge_reason": "回答准确引用了证据片段[1]中的两项配置值（15000ms 与 15），与标准参考答案完全一致，无幻觉。",
+        "agentic_strict_hit": true,
+        "agentic_doc_hit": true
+      },
+      {
+        "id": "Q007",
+        "category": "exact_term",
+        "unanswerable": false,
+        "question": "为什么生产环境严禁在 Redis 里执行 KEYS *，DocMind 用什么机制替代缓存清理？",
+        "intent": "multi_hop",
+        "refused": false,
+        "cited_indices": [
+          1
+        ],
+        "invalid_citations_removed": [],
+        "top1_rerank": 0.995116,
+        "total_ms": 8867.86,
+        "faithfulness": 0.75,
+        "correctness": 0.85,
+        "judge_reason": "核心机制（KEYS * 阻塞单线程、cache_version 逻辑失效）与参考答案一致，但“扫库删缓存”“数据库原子递增”等细节超出证据片段，证据仅显示 Key 五段式规范与绑定 cache_version。",
+        "agentic_strict_hit": true,
+        "agentic_doc_hit": true
+      },
+      {
+        "id": "Q008",
+        "category": "exact_term",
+        "unanswerable": false,
+        "question": "FastAPI 返回 SSE 流式响应时为什么要设置 X-Accel-Buffering: no？",
+        "intent": "single_hop",
+        "refused": false,
+        "cited_indices": [
+          1,
+          2
+        ],
+        "invalid_citations_removed": [],
+        "top1_rerank": 0.997805,
+        "total_ms": 5845.69,
+        "faithfulness": 1.0,
+        "correctness": 1.0,
+        "judge_reason": "回答准确说明 X-Accel-Buffering: no 用于防止 Nginx 缓冲流式响应导致白屏后一次性输出，并补充了 Nginx 侧 proxy_buffering off 等配套配置，与证据和参考答案完全一致。",
+        "agentic_strict_hit": true,
+        "agentic_doc_hit": true
+      },
+      {
+        "id": "Q009",
+        "category": "exact_term",
+        "unanswerable": false,
+        "question": "Kubernetes Pod 出现 Exit Code 137 和 OOMKilled 时如何紧急止血？",
+        "intent": "single_hop",
+        "refused": false,
+        "cited_indices": [
+          4,
+          1,
+          2
+        ],
+        "invalid_citations_removed": [],
+        "top1_rerank": 0.997833,
+        "total_ms": 3780.43,
+        "faithfulness": 1.0,
+        "correctness": 1.0,
+        "judge_reason": "回答准确覆盖了137/OOMKilled含义、上调limits.memory并保持requests≥70%limits、batch_size≤16等核心要点，且所有事实均可在证据片段[1][2][4]中找到依据，无幻觉。",
+        "agentic_strict_hit": true,
+        "agentic_doc_hit": true
+      },
+      {
+        "id": "Q010",
+        "category": "exact_term",
+        "unanswerable": false,
+        "question": "容器退出码 139（SIGSEGV）在排障手册中通常指向什么原因？",
+        "intent": "single_hop",
+        "refused": false,
+        "cited_indices": [
+          1
+        ],
+        "invalid_citations_removed": [],
+        "top1_rerank": 0.937225,
+        "total_ms": 9233.84,
+        "faithfulness": 1.0,
+        "correctness": 1.0,
+        "judge_reason": "回答准确指出 139 为 SIGSEGV 非法内存段错误，归因于 C/C++ 原生扩展（PyMuPDF/ONNX/JNI）与 glibc/架构不兼容，与证据和参考答案完全一致。",
+        "agentic_strict_hit": true,
+        "agentic_doc_hit": true
+      },
+      {
+        "id": "Q011",
+        "category": "exact_term",
+        "unanswerable": false,
+        "question": "Pod 退出码 143（SIGTERM）常见触发原因是什么？",
+        "intent": "single_hop",
+        "refused": false,
+        "cited_indices": [
+          2,
+          1
+        ],
+        "invalid_citations_removed": [],
+        "top1_rerank": 0.985409,
+        "total_ms": 7963.26,
+        "faithfulness": 0.9,
+        "correctness": 0.95,
+        "judge_reason": "回答准确覆盖了 SIGTERM 与存活探针连续失败触发重启的核心要点，并引用证据；仅“首选排查动作”细节在证据片段中被截断，略有超出。",
+        "agentic_strict_hit": true,
+        "agentic_doc_hit": true
+      },
+      {
+        "id": "Q012",
+        "category": "exact_term",
+        "unanswerable": false,
+        "question": "OpenTelemetry 规范要求透传的 traceparent 请求头格式是什么？",
+        "intent": "single_hop",
+        "refused": false,
+        "cited_indices": [
+          1
+        ],
+        "invalid_citations_removed": [],
+        "top1_rerank": 0.99807,
+        "total_ms": 8540.13,
+        "faithfulness": 1.0,
+        "correctness": 1.0,
+        "judge_reason": "回答准确给出 W3C Trace Context 的 traceparent 格式，并完整覆盖网关自动生成 trace_id 与注入 X-Trace-Id 的要点，全部有据于证据片段。",
+        "agentic_strict_hit": true,
+        "agentic_doc_hit": true
+      },
+      {
+        "id": "Q013",
+        "category": "exact_term",
+        "unanswerable": false,
+        "question": "RAG 工程规范里 RERANK_MIN_SCORE 默认阈值是多少，用来解决什么问题？",
+        "intent": "single_hop",
+        "refused": false,
+        "cited_indices": [
+          1
+        ],
+        "invalid_citations_removed": [],
+        "top1_rerank": 0.989878,
+        "total_ms": 9993.26,
+        "faithfulness": 0.5,
+        "correctness": 0.5,
+        "judge_reason": "默认阈值 0.15 与证据一致，但证据片段未出现 RERANK_MIN_SCORE 及 0.15 的具体表述，且回答将用途表述为提升拒答率并引用 ≥90% 门槛，证据中该指标被截断、无法核实，属于部分超出证据。",
+        "agentic_strict_hit": true,
+        "agentic_doc_hit": true
+      },
+      {
+        "id": "Q014",
+        "category": "exact_term",
+        "unanswerable": false,
+        "question": "支付流水表的幂等唯一索引 uk_order_pay_req 由哪两个字段组成？",
+        "intent": "single_hop",
+        "refused": false,
+        "cited_indices": [
+          1,
+          2
+        ],
+        "invalid_citations_removed": [],
+        "top1_rerank": 0.972269,
+        "total_ms": 10673.11,
+        "faithfulness": 1.0,
+        "correctness": 1.0,
+        "judge_reason": "回答准确指出 uk_order_pay_req 由 order_id 与 channel_trade_no 组成，与证据[1]及参考答案完全一致，无幻觉。",
+        "agentic_strict_hit": true,
+        "agentic_doc_hit": true
+      },
+      {
+        "id": "Q015",
+        "category": "exact_term",
+        "unanswerable": false,
+        "question": "T+1 对账发现 LONG_CHANNEL 和 SHORT_CHANNEL 分别怎么处置？",
+        "intent": "multi_hop",
+        "refused": false,
+        "cited_indices": [
+          1
+        ],
+        "invalid_citations_removed": [],
+        "top1_rerank": 0.98617,
+        "total_ms": 11848.77,
+        "faithfulness": 1.0,
+        "correctness": 1.0,
+        "judge_reason": "回答完整准确覆盖 LONG_CHANNEL 二次查单后异步补单至 PAID 或超时原路退款、SHORT_CHANNEL 立即冻结发货与提现权限并派发 P1 资损排查单，且所有细节均出自证据片段[1]，无幻觉。",
+        "agentic_strict_hit": true,
+        "agentic_doc_hit": true
+      },
+      {
+        "id": "Q016",
+        "category": "exact_term",
+        "unanswerable": false,
+        "question": "INC-2026-0318 故障发生的原因和影响面是什么？",
+        "intent": "single_hop",
+        "refused": true,
+        "cited_indices": [
+          1,
+          4,
+          3
+        ],
+        "invalid_citations_removed": [],
+        "top1_rerank": 0.929955,
+        "total_ms": 11884.24,
+        "faithfulness": 1.0,
+        "correctness": 0.0,
+        "agentic_strict_hit": false,
+        "agentic_doc_hit": false
+      },
+      {
+        "id": "Q017",
+        "category": "exact_term",
+        "unanswerable": false,
+        "question": "INC-2026-0604 故障是哪个热点 Key 过期触发的，瞬间打穿了多少 QPS？",
+        "intent": "single_hop",
+        "refused": false,
+        "cited_indices": [
+          1
+        ],
+        "invalid_citations_removed": [],
+        "top1_rerank": 0.99937,
+        "total_ms": 11578.48,
+        "faithfulness": 1.0,
+        "correctness": 1.0,
+        "judge_reason": "回答准确指出热点 Key promo:home:banner:v1 过期触发及 1.8 万 QPS 打穿数据库，与证据和参考答案完全一致。",
+        "agentic_strict_hit": true,
+        "agentic_doc_hit": true
+      },
+      {
+        "id": "Q018",
+        "category": "exact_term",
+        "unanswerable": false,
+        "question": "INC-2026-0822 故障中为什么 FastAPI 容器会不断报 Exit Code 143？",
+        "intent": "single_hop",
+        "refused": false,
+        "cited_indices": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "invalid_citations_removed": [],
+        "top1_rerank": 0.998298,
+        "total_ms": 17235.49,
+        "faithfulness": 0.95,
+        "correctness": 0.95,
+        "judge_reason": "回答准确还原了同步阻塞调用卡死事件循环、/healthz 连续超时触发 SIGTERM(143) 的完整因果链，引用证据充分；仅整改项中 CI 增加 Ruff/AST 规则等细节在证据片段中未完整呈现，略有超出。",
+        "agentic_strict_hit": true,
+        "agentic_doc_hit": true
+      },
+      {
+        "id": "Q019",
+        "category": "exact_term",
+        "unanswerable": false,
+        "question": "前端安全规范里为什么禁止把 Access Token 存进 localStorage？",
+        "intent": "single_hop",
+        "refused": false,
+        "cited_indices": [
+          2,
+          1
+        ],
+        "invalid_citations_removed": [],
+        "top1_rerank": 0.944754,
+        "total_ms": 18590.51,
+        "faithfulness": 1.0,
+        "correctness": 1.0,
+        "judge_reason": "回答准确说明禁止存 localStorage 是为防 XSS 一次性窃取令牌，并覆盖 Access Token 仅存内存、15 分钟有效期等要点，全部有证据支撑。",
+        "agentic_strict_hit": true,
+        "agentic_doc_hit": true
+      },
+      {
+        "id": "Q020",
+        "category": "exact_term",
+        "unanswerable": false,
+        "question": "Redis 缓存穿透里空值短缓存写入的哨兵值和 TTL 分别是多少？",
+        "intent": "single_hop",
+        "refused": false,
+        "cited_indices": [
+          1
+        ],
+        "invalid_citations_removed": [],
+        "top1_rerank": 0.995979,
+        "total_ms": 13888.17,
+        "faithfulness": 1.0,
+        "correctness": 0.75,
+        "judge_reason": "哨兵值与TTL均准确引用证据，但未提及标准答案中的布隆过滤器前置拦截（误判率0.001）这一关键配套要点。",
+        "agentic_strict_hit": true,
+        "agentic_doc_hit": true
+      },
+      {
+        "id": "Q021",
+        "category": "table_and_code",
+        "unanswerable": false,
+        "question": "L0 核心交易、L1 常规业务、L2 离线报表在网关的默认 QPS 上限和上游读超时分别是多少？",
+        "intent": "multi_hop",
+        "refused": false,
+        "cited_indices": [
+          1
+        ],
+        "invalid_citations_removed": [],
+        "top1_rerank": 0.996035,
+        "total_ms": 12014.53,
+        "faithfulness": 1.0,
+        "correctness": 1.0,
+        "judge_reason": "回答准确给出 L0/L1/L2 的默认 QPS 上限与上游读超时，数值与标准答案完全一致，且补充的 burst 容量也有证据支持，无幻觉。",
+        "agentic_strict_hit": true,
+        "agentic_doc_hit": true
+      },
+      {
+        "id": "Q022",
+        "category": "table_and_code",
+        "unanswerable": false,
+        "question": "网关熔断器 YAML 配置模板中，触发熔断的慢调用耗时阈值、慢调用比例和半开探测请求数分别是多少？",
+        "intent": "single_hop",
+        "refused": false,
+        "cited_indices": [
+          1
+        ],
+        "invalid_citations_removed": [],
+        "top1_rerank": 0.996528,
+        "total_ms": 10508.49,
+        "faithfulness": 0.85,
+        "correctness": 0.95,
+        "judge_reason": "三项核心参数与证据完全一致且覆盖完整，但补充说明中“全部成功才恢复 Closed、否则重新进入 30 秒熔断窗口”在证据片段中无明确依据，属轻微超出证据。",
+        "agentic_strict_hit": true,
+        "agentic_doc_hit": true
+      },
+      {
+        "id": "Q023",
+        "category": "table_and_code",
+        "unanswerable": false,
+        "question": "pgvector HNSW 索引在 10 万到 200 万条中规模场景下，m、ef_construction、ef_search 和 maintenance_work_mem 推荐怎么配？",
+        "intent": "single_hop",
+        "refused": false,
+        "cited_indices": [
+          1,
+          2
+        ],
+        "invalid_citations_removed": [],
+        "top1_rerank": 0.99617,
+        "total_ms": 11403.95,
+        "faithfulness": 0.85,
+        "correctness": 1.0,
+        "judge_reason": "核心参数与参考答案完全一致，补充调优要点均有证据支持；但证据[1]中规模行被截断，Recall@10 96%–98% 无法从片段核实，属轻微超出证据。",
+        "agentic_strict_hit": true,
+        "agentic_doc_hit": true
+      },
+      {
+        "id": "Q024",
+        "category": "table_and_code",
+        "unanswerable": false,
+        "question": "超过 200 万条大规模向量分块时，HNSW 索引参数 m 和 ef_construction 推荐值是多少？",
+        "intent": "single_hop",
+        "refused": false,
+        "cited_indices": [
+          1,
+          2
+        ],
+        "invalid_citations_removed": [],
+        "top1_rerank": 0.999114,
+        "total_ms": 11493.04,
+        "faithfulness": 0.85,
+        "correctness": 0.95,
+        "judge_reason": "核心参数 m=24、ef_construction=200、ef_search=120-160、maintenance_work_mem 4-8GB 与参考答案一致，调优原则有据可依；但证据片段[1]的表格在“中规模（10 万 –”处被截断，未包含 200 万条规模行，故 m/ef_construction 及 Recall@10 95%-97% 等数值无法从可见证据直接核实，存在超出证据的引用。",
+        "agentic_strict_hit": true,
+        "agentic_doc_hit": true
+      },
+      {
+        "id": "Q025",
+        "category": "table_and_code",
+        "unanswerable": false,
+        "question": "Redis 纯缓存集群和锁/会话集群的 maxmemory-policy 与大 Key 红线分别是多少？",
+        "intent": "multi_hop",
+        "refused": false,
+        "cited_indices": [
+          1
+        ],
+        "invalid_citations_removed": [],
+        "top1_rerank": 0.972926,
+        "total_ms": 11350.26,
+        "faithfulness": 1.0,
+        "correctness": 0.9,
+        "judge_reason": "回答完全依据证据[1]，准确给出两类集群的淘汰策略与大 Key 红线，仅未提及锁/会话集群开启 AOF everysec 这一参考要点。",
+        "agentic_strict_hit": true,
+        "agentic_doc_hit": true
+      },
+      {
+        "id": "Q026",
+        "category": "table_and_code",
+        "unanswerable": false,
+        "question": "Redis 安全释放分布式锁的 Lua 脚本核心逻辑是什么？",
+        "intent": "single_hop",
+        "refused": false,
+        "cited_indices": [
+          1
+        ],
+        "invalid_citations_removed": [],
+        "top1_rerank": 0.998394,
+        "total_ms": 12201.9,
+        "faithfulness": 1.0,
+        "correctness": 1.0,
+        "judge_reason": "回答完整准确地复述了证据[1]中的 Lua 脚本逻辑（GET 比较 ARGV[1] token、相等则 DEL、否则返回 0、原子执行），与标准参考答案核心要点完全一致，无幻觉。",
+        "agentic_strict_hit": true,
+        "agentic_doc_hit": true
+      },
+      {
+        "id": "Q027",
+        "category": "table_and_code",
+        "unanswerable": false,
+        "question": "含本地 Embedding/Rerank 模型的 FastAPI 服务建议开几个 Uvicorn Worker，就绪探针 initialDelaySeconds 设多少？",
+        "intent": "multi_hop",
+        "refused": false,
+        "cited_indices": [
+          1
+        ],
+        "invalid_citations_removed": [],
+        "top1_rerank": 0.981115,
+        "total_ms": 11250.45,
+        "faithfulness": 1.0,
+        "correctness": 1.0,
+        "judge_reason": "回答准确覆盖了 Worker 数（1 或 2，含 1.2GB/进程内存说明）与 /readyz initialDelaySeconds=20 两个核心要点，且补充的存活探针配置均直接来自证据片段[1]，无幻觉。",
+        "agentic_strict_hit": true,
+        "agentic_doc_hit": true
+      },
+      {
+        "id": "Q028",
+        "category": "table_and_code",
+        "unanswerable": false,
+        "question": "Kubernetes 滚动发布防 502 配置中，terminationGracePeriodSeconds 和 preStop 休眠时间分别是多少秒？",
+        "intent": "single_hop",
+        "refused": false,
+        "cited_indices": [
+          2,
+          1
+        ],
+        "invalid_citations_removed": [],
+        "top1_rerank": 0.999743,
+        "total_ms": 11307.18,
+        "faithfulness": 1.0,
+        "correctness": 1.0,
+        "judge_reason": "回答准确给出 terminationGracePeriodSeconds 45 秒与 preStop sleep 5 秒，并正确说明摘除 Endpoint 后排空连接的原理，全部有据可依。",
+        "agentic_strict_hit": true,
+        "agentic_doc_hit": true
+      },
+      {
+        "id": "Q029",
+        "category": "table_and_code",
+        "unanswerable": false,
+        "question": "值班手册里 P0 和 P1 故障的首次响应 SLA（MTTA）与止血恢复目标（MTTR）分别是多少？",
+        "intent": "single_hop",
+        "refused": false,
+        "cited_indices": [
+          1,
+          2
+        ],
+        "invalid_citations_removed": [],
+        "top1_rerank": 0.998647,
+        "total_ms": 10617.09,
+        "faithfulness": 1.0,
+        "correctness": 1.0,
+        "judge_reason": "回答准确给出 P0/P1 的 MTTA 与 MTTR 数值，且补充说明均直接来自证据片段，无幻觉。",
+        "agentic_strict_hit": true,
+        "agentic_doc_hit": true
+      },
+      {
+        "id": "Q030",
+        "category": "table_and_code",
+        "unanswerable": false,
+        "question": "RAG 应用上线准入门槛表中，Recall@5、Faithfulness、拒答率和 50 并发 P95 延迟要求分别是多少？",
+        "intent": "single_hop",
+        "refused": false,
+        "cited_indices": [
+          1
+        ],
+        "invalid_citations_removed": [],
+        "top1_rerank": 0.998496,
+        "total_ms": 9989.99,
+        "faithfulness": 0.85,
+        "correctness": 0.85,
+        "judge_reason": "Recall@5、Faithfulness、拒答率数值与证据一致，但证据片段在拒答率处被截断，50 并发 P95 延迟 ≤150ms 及 Redis 缓存条件在片段中不可见，属部分超出证据；参考答案中的 MRR@5 未覆盖。",
+        "agentic_strict_hit": true,
+        "agentic_doc_hit": true
+      },
+      {
+        "id": "Q031",
+        "category": "table_and_code",
+        "unanswerable": false,
+        "question": "订单状态机中，PAYING 和 SHIPPED 状态各自允许流转到哪些目标状态？",
+        "intent": "single_hop",
+        "refused": false,
+        "cited_indices": [
+          1
+        ],
+        "invalid_citations_removed": [],
+        "top1_rerank": 0.995286,
+        "total_ms": 13759.43,
+        "faithfulness": 0.85,
+        "correctness": 1.0,
+        "judge_reason": "核心流转答案完全正确且与证据一致，但补充说明中“SHIPPED 状态要求物流单号不可为空”在证据片段中无依据，属轻微超出证据。",
+        "agentic_strict_hit": true,
+        "agentic_doc_hit": true
+      },
+      {
+        "id": "Q032",
+        "category": "table_and_code",
+        "unanswerable": false,
+        "question": "T+1 对账调度在凌晨几点执行，多少金额以上的差异必须人工双签审批？",
+        "intent": "multi_hop",
+        "refused": false,
+        "cited_indices": [
+          1
+        ],
+        "invalid_citations_removed": [],
+        "top1_rerank": 0.997674,
+        "total_ms": 9149.69,
+        "faithfulness": 1.0,
+        "correctness": 1.0,
+        "judge_reason": "回答准确覆盖了凌晨02:30执行及≥5000元差异需交易研发负责人与财务主管双签审批两个核心要点，且均直接引自证据片段[1]，无幻觉。",
+        "agentic_strict_hit": true,
+        "agentic_doc_hit": true
+      },
+      {
+        "id": "Q033",
+        "category": "table_and_code",
+        "unanswerable": false,
+        "question": "双 Token 鉴权中 Access Token 和 Refresh Token 的有效期和存储位置分别是什么？",
+        "intent": "multi_hop",
+        "refused": false,
+        "cited_indices": [
+          1
+        ],
+        "invalid_citations_removed": [],
+        "top1_rerank": 0.985668,
+        "total_ms": 10414.41,
+        "faithfulness": 1.0,
+        "correctness": 1.0,
+        "judge_reason": "回答完整准确覆盖了 Access Token 15 分钟仅存内存、Refresh Token 7 天存 HttpOnly Cookie 及单次轮换等全部要点，且均引自证据片段，无幻觉。",
+        "agentic_strict_hit": true,
+        "agentic_doc_hit": true
+      },
+      {
+        "id": "Q034",
+        "category": "table_and_code",
+        "unanswerable": false,
+        "question": "NebulaCloud 生产环境常规发版窗口在周几几点，什么时候禁止常规发版？",
+        "intent": "single_hop",
+        "refused": false,
+        "cited_indices": [
+          1
+        ],
+        "invalid_citations_removed": [],
+        "top1_rerank": 0.999781,
+        "total_ms": 9573.77,
+        "faithfulness": 1.0,
+        "correctness": 1.0,
+        "judge_reason": "回答完整准确覆盖了常规发版窗口与全部封网禁令，且所有内容均直接引自检索证据[1]，无幻觉。",
+        "agentic_strict_hit": true,
+        "agentic_doc_hit": true
+      },
+      {
+        "id": "Q035",
+        "category": "table_and_code",
+        "unanswerable": false,
+        "question": "生产发版审批需要哪三级签字，涉及 L0 核心交易还需要谁会签？",
+        "intent": "multi_hop",
+        "refused": false,
+        "cited_indices": [
+          2,
+          1
+        ],
+        "invalid_citations_removed": [],
+        "top1_rerank": 0.999403,
+        "total_ms": 11290.52,
+        "faithfulness": 0.95,
+        "correctness": 0.95,
+        "judge_reason": "三级审批角色与 L0 额外会签 SRE 负责人均与证据和参考答案一致，仅第一级把关细节在证据片段中被截断，属轻微超出。",
+        "agentic_strict_hit": true,
+        "agentic_doc_hit": true
+      },
+      {
+        "id": "Q036",
+        "category": "table_and_code",
+        "unanswerable": false,
+        "question": "生产灰度发布的三阶段流量比例和观察时长分别是多少？",
+        "intent": "single_hop",
+        "refused": false,
+        "cited_indices": [
+          1
+        ],
+        "invalid_citations_removed": [],
+        "top1_rerank": 0.989159,
+        "total_ms": 11475.57,
+        "faithfulness": 1.0,
+        "correctness": 1.0,
+        "judge_reason": "回答完整准确复述了三阶段流量比例（5%/25%/100%）与观察时长（15/15/30分钟），所有细节均直接来自证据片段[1]，无幻觉。",
+        "agentic_strict_hit": true,
+        "agentic_doc_hit": true
+      },
+      {
+        "id": "Q037",
+        "category": "table_and_code",
+        "unanswerable": false,
+        "question": "触发生产一键回滚的 5xx 错误率红线、P99 延迟红线和执行时效分别是多少？",
+        "intent": "single_hop",
+        "refused": false,
+        "cited_indices": [
+          1
+        ],
+        "invalid_citations_removed": [],
+        "top1_rerank": 0.997527,
+        "total_ms": 9984.48,
+        "faithfulness": 0.85,
+        "correctness": 0.95,
+        "judge_reason": "三项核心数值与执行时效均准确覆盖，但补充中“资损、对账不平或权限越权告警”在证据片段[1]中未见，属轻微超出证据。",
+        "agentic_strict_hit": true,
+        "agentic_doc_hit": true
+      },
+      {
+        "id": "Q038",
+        "category": "table_and_code",
+        "unanswerable": false,
+        "question": "数据安全白皮书将平台数据分为哪四个等级，API Key 和手机号分别属于哪一级？",
+        "intent": "multi_hop",
+        "refused": false,
+        "cited_indices": [
+          1,
+          2
+        ],
+        "invalid_citations_removed": [],
+        "top1_rerank": 0.987392,
+        "total_ms": 12989.78,
+        "faithfulness": 1.0,
+        "correctness": 1.0,
+        "judge_reason": "四级分类、手机号属L3（AES-256加密+脱敏）、API Key属L4（KMS托管）均与证据和参考答案完全一致，无幻觉。",
+        "agentic_strict_hit": true,
+        "agentic_doc_hit": true
+      },
+      {
+        "id": "Q039",
+        "category": "table_and_code",
+        "unanswerable": false,
+        "question": "L3 敏感字段中手机号、身份证号和邮箱的标准脱敏规则是什么？",
+        "intent": "single_hop",
+        "refused": false,
+        "cited_indices": [
+          1,
+          3
+        ],
+        "invalid_citations_removed": [],
+        "top1_rerank": 0.998353,
+        "total_ms": 10685.48,
+        "faithfulness": 0.85,
+        "correctness": 1.0,
+        "judge_reason": "核心脱敏规则与示例均准确覆盖证据[1]和参考答案，但补充说明中“前端严禁在 console.log、埋点上报或 URL Query 参数中打印 L3/L4 敏感信息”在证据[3]中并无依据，属轻微超出证据。",
+        "agentic_strict_hit": true,
+        "agentic_doc_hit": true
+      },
+      {
+        "id": "Q040",
+        "category": "table_and_code",
+        "unanswerable": false,
+        "question": "单次批量导出多少条 L3 敏感数据需要安全委员会审批，导出文件几天后自动销毁？",
+        "intent": "multi_hop",
+        "refused": false,
+        "cited_indices": [
+          1
+        ],
+        "invalid_citations_removed": [],
+        "top1_rerank": 0.999427,
+        "total_ms": 13677.04,
+        "faithfulness": 1.0,
+        "correctness": 1.0,
+        "judge_reason": "回答完整准确覆盖了审批门槛（超1000条、部门总监+信息安全委员会联合审批、上限50000条）与7天自动销毁，且全部有据于证据[1]，无幻觉。",
+        "agentic_strict_hit": true,
+        "agentic_doc_hit": true
+      },
+      {
+        "id": "Q041",
+        "category": "semantic_paraphrase",
+        "unanswerable": false,
+        "question": "如果下游服务刚从熔断恢复，网关怎么试探它是否真的修好了？",
+        "intent": "single_hop",
+        "refused": false,
+        "cited_indices": [
+          1,
+          2
+        ],
+        "invalid_citations_removed": [],
+        "top1_rerank": 0.861602,
+        "total_ms": 17500.19,
+        "faithfulness": 0.85,
+        "correctness": 0.95,
+        "judge_reason": "核心流程与参考答案一致，但“全部成功才恢复、否则重新熔断30秒”的判定规则在证据片段中未明确给出，属部分超出证据。",
+        "agentic_strict_hit": true,
+        "agentic_doc_hit": true
+      },
+      {
+        "id": "Q042",
+        "category": "semantic_paraphrase",
+        "unanswerable": false,
+        "question": "下单这种写接口能在网关开启失败自动重试吗？为什么？",
+        "intent": "single_hop",
+        "refused": false,
+        "cited_indices": [
+          1
+        ],
+        "invalid_citations_removed": [],
+        "top1_rerank": 0.976317,
+        "total_ms": 16040.08,
+        "faithfulness": 0.4,
+        "correctness": 0.6,
+        "judge_reason": "结论正确（禁止对非幂等写接口自动重试），但回答引用的“严禁对非幂等写接口开启自动重试”“timeout_ms/retry_on 显式声明”等条款在检索片段中并不存在，属超出证据的引用；同时未明确点出“重复下单”这一核心原因。",
+        "agentic_strict_hit": true,
+        "agentic_doc_hit": true
+      },
+      {
+        "id": "Q043",
+        "category": "semantic_paraphrase",
+        "unanswerable": false,
+        "question": "线上给已有大表建 pgvector 向量索引时，怎么防止锁表影响线上写业务并且加速构图？",
+        "intent": "single_hop",
+        "refused": true,
+        "cited_indices": [
+          1,
+          2
+        ],
+        "invalid_citations_removed": [],
+        "top1_rerank": 0.864446,
+        "total_ms": 13358.68,
+        "faithfulness": 1.0,
+        "correctness": 0.0,
+        "agentic_strict_hit": false,
+        "agentic_doc_hit": false
+      },
+      {
+        "id": "Q044",
+        "category": "semantic_paraphrase",
+        "unanswerable": false,
+        "question": "为什么 BGE 向量入库前要做 L2 归一化，建索引该选哪个操作符类？",
+        "intent": "multi_hop",
+        "refused": false,
+        "cited_indices": [
+          1
+        ],
+        "invalid_citations_removed": [],
+        "top1_rerank": 0.997205,
+        "total_ms": 9290.52,
+        "faithfulness": 1.0,
+        "correctness": 0.9,
+        "judge_reason": "回答准确覆盖了 L2 归一化与 vector_cosine_ops（<=>）两个核心要点且全部有据可依，仅未解释归一化的原理性原因，属轻微不完整。",
+        "agentic_strict_hit": true,
+        "agentic_doc_hit": true
+      },
+      {
+        "id": "Q045",
+        "category": "semantic_paraphrase",
+        "unanswerable": false,
+        "question": "微服务能不能直接高并发连 PostgreSQL 主库？规范要求用什么连接池模式？",
+        "intent": "multi_hop",
+        "refused": false,
+        "cited_indices": [
+          1,
+          3,
+          5
+        ],
+        "invalid_citations_removed": [],
+        "top1_rerank": 0.995733,
+        "total_ms": 9584.81,
+        "faithfulness": 1.0,
+        "correctness": 1.0,
+        "judge_reason": "回答准确覆盖了严禁直连主库、必须经 PgBouncer 且默认 pool_mode=transaction、default_pool_size=40 等全部核心要点，所有数值与条款均可在证据片段中找到依据，无幻觉。",
+        "agentic_strict_hit": true,
+        "agentic_doc_hit": true
+      },
+      {
+        "id": "Q046",
+        "category": "semantic_paraphrase",
+        "unanswerable": false,
+        "question": "面对 5000 QPS 以上的首页热点活动配置，怎么防止缓存过期瞬间把数据库打崩？",
+        "intent": "single_hop",
+        "refused": false,
+        "cited_indices": [
+          1,
+          2,
+          5
+        ],
+        "invalid_citations_removed": [],
+        "top1_rerank": 0.996702,
+        "total_ms": 9547.66,
+        "faithfulness": 0.9,
+        "correctness": 0.95,
+        "judge_reason": "核心方案（物理永不过期+logical_expire_at+单协程抢锁异步刷新）与参考答案完全一致，补充的互斥锁、TTL抖动、LRU兜底均有证据支撑；仅「核心热点配置应全面切换为该模式」及「批量预热脚本应强制注入±15%抖动」属对证据的轻微外推，忠实度略扣。",
+        "agentic_strict_hit": true,
+        "agentic_doc_hit": true
+      },
+      {
+        "id": "Q047",
+        "category": "semantic_paraphrase",
+        "unanswerable": false,
+        "question": "如果本地 Redis 服务突然挂了或者连接超时，RAG 检索系统应该怎么兜底不断服？",
+        "intent": "single_hop",
+        "refused": false,
+        "cited_indices": [
+          1
+        ],
+        "invalid_citations_removed": [],
+        "top1_rerank": 0.987992,
+        "total_ms": 9676.09,
+        "faithfulness": 1.0,
+        "correctness": 1.0,
+        "judge_reason": "回答完整准确覆盖了超时>1.5s或连接异常时熔断降级至进程内4096条有界LRU缓存、保证核心链路不宕机的要点，且全部有据于证据[1]，补充说明也如实反映证据边界。",
+        "agentic_strict_hit": true,
+        "agentic_doc_hit": true
+      },
+      {
+        "id": "Q048",
+        "category": "semantic_paraphrase",
+        "unanswerable": false,
+        "question": "批量预热大量缓存 Key 时，如何防止它们在同一时刻集中失效引起雪崩？",
+        "intent": "single_hop",
+        "refused": false,
+        "cited_indices": [
+          1,
+          3
+        ],
+        "invalid_citations_removed": [],
+        "top1_rerank": 0.988281,
+        "total_ms": 11954.19,
+        "faithfulness": 0.85,
+        "correctness": 0.95,
+        "judge_reason": "核心答案（±15% TTL 随机抖动）准确完整，多级降级兜底与故障案例均有证据支撑；但“永久整改项明确要求批量预热脚本强制注入±15%抖动”在证据[3]中未见，属轻微超出证据的推断。",
+        "agentic_strict_hit": true,
+        "agentic_doc_hit": true
+      },
+      {
+        "id": "Q049",
+        "category": "semantic_paraphrase",
+        "unanswerable": false,
+        "question": "为什么存活探针 /healthz 不能把外部大模型 API 的连通性作为健康检查条件？",
+        "intent": "single_hop",
+        "refused": false,
+        "cited_indices": [
+          1,
+          2,
+          4
+        ],
+        "invalid_citations_removed": [],
+        "top1_rerank": 0.997402,
+        "total_ms": 11720.6,
+        "faithfulness": 0.95,
+        "correctness": 0.95,
+        "judge_reason": "回答准确复述了证据中“/healthz 仅检查进程与事件循环、禁止探测外部 LLM”及级联重启风险，并引用故障案例佐证；仅“外部依赖应放 /readyz”属合理推断而非证据明示，略有超出。",
+        "agentic_strict_hit": true,
+        "agentic_doc_hit": true
+      },
+      {
+        "id": "Q050",
+        "category": "semantic_paraphrase",
+        "unanswerable": false,
+        "question": "为什么 AI 流式对话接口优先选用 SSE 而不是 WebSocket？",
+        "intent": "single_hop",
+        "refused": false,
+        "cited_indices": [
+          1
+        ],
+        "invalid_citations_removed": [],
+        "top1_rerank": 0.963603,
+        "total_ms": 10751.31,
+        "faithfulness": 1.0,
+        "correctness": 1.0,
+        "judge_reason": "回答完整覆盖了 SSE 复用 HTTP/1.1 与 HTTP/2、无额外握手状态、更易经网关与负载均衡透传等核心要点，且补充的响应头细节均有证据支撑，无幻觉。",
+        "agentic_strict_hit": true,
+        "agentic_doc_hit": true
+      },
+      {
+        "id": "Q051",
+        "category": "semantic_paraphrase",
+        "unanswerable": false,
+        "question": "当 K8s 里的容器一直处于 Pending 状态调度不上去时，应该重点查哪几类原因？",
+        "intent": "single_hop",
+        "refused": false,
+        "cited_indices": [
+          2
+        ],
+        "invalid_citations_removed": [],
+        "top1_rerank": 0.65719,
+        "total_ms": 10214.55,
+        "faithfulness": 1.0,
+        "correctness": 1.0,
+        "judge_reason": "回答完整覆盖了资源不足、节点亲和性不匹配、PVC 未绑定三类原因，且均直接引用证据[2]，无幻觉。",
+        "agentic_strict_hit": true,
+        "agentic_doc_hit": true
+      },
+      {
+        "id": "Q052",
+        "category": "semantic_paraphrase",
+        "unanswerable": false,
+        "question": "容器反复崩溃重启时，怎么查看它上一次挂掉前的崩溃堆栈日志？",
+        "intent": "single_hop",
+        "refused": false,
+        "cited_indices": [
+          2,
+          1
+        ],
+        "invalid_citations_removed": [],
+        "top1_rerank": 0.996475,
+        "total_ms": 9864.05,
+        "faithfulness": 0.85,
+        "correctness": 0.95,
+        "judge_reason": "核心命令与配套步骤均准确覆盖参考答案，但退出码表中 Exit Code 1 一行及 143 的探针原因在证据片段中未完整出现，属轻微超出证据。",
+        "agentic_strict_hit": true,
+        "agentic_doc_hit": true
+      },
+      {
+        "id": "Q053",
+        "category": "semantic_paraphrase",
+        "unanswerable": false,
+        "question": "线上爆发 P0 故障时，值班同学应该先查代码根因还是先恢复业务？超过多久没止血要升级谁？",
+        "intent": "multi_hop",
+        "refused": false,
+        "cited_indices": [
+          1,
+          2
+        ],
+        "invalid_citations_removed": [],
+        "top1_rerank": 0.999118,
+        "total_ms": 10667.86,
+        "faithfulness": 1.0,
+        "correctness": 1.0,
+        "judge_reason": "回答准确覆盖先止血后根因、P0 5分钟未认领升级备值班、15分钟未止血升级研发总监等核心要点，且所有事实均可在证据片段[1][2]中找到依据。",
+        "agentic_strict_hit": true,
+        "agentic_doc_hit": true
+      },
+      {
+        "id": "Q054",
+        "category": "semantic_paraphrase",
+        "unanswerable": false,
+        "question": "底层数据库挂了导致几十个上层微服务同时狂报警，Alertmanager 用什么机制压制次生告警？",
+        "intent": "single_hop",
+        "refused": false,
+        "cited_indices": [
+          1
+        ],
+        "invalid_citations_removed": [],
+        "top1_rerank": 0.992647,
+        "total_ms": 9903.79,
+        "faithfulness": 1.0,
+        "correctness": 1.0,
+        "judge_reason": "回答准确指出依赖抑制（Inhibition）机制，并完整覆盖宿主机宕机/数据库连接池 P0 触发抑制上层 P1/P2 次生告警、30s 指纹聚合与 10 分钟重复间隔等要点，全部有据于证据片段。",
+        "agentic_strict_hit": true,
+        "agentic_doc_hit": true
+      },
+      {
+        "id": "Q055",
+        "category": "semantic_paraphrase",
+        "unanswerable": false,
+        "question": "碰到特别长的 Markdown 表格超出分块长度限制时，结构感知分块器怎么切才不会丢失列含义？",
+        "intent": "single_hop",
+        "refused": false,
+        "cited_indices": [
+          1
+        ],
+        "invalid_citations_removed": [],
+        "top1_rerank": 0.990152,
+        "total_ms": 9852.0,
+        "faithfulness": 1.0,
+        "correctness": 1.0,
+        "judge_reason": "回答准确覆盖了2.0倍阈值、按行边界拆分及子块重附表头行与分隔符行等核心要点，且所有陈述均有检索证据支持。",
+        "agentic_strict_hit": true,
+        "agentic_doc_hit": true
+      },
+      {
+        "id": "Q056",
+        "category": "semantic_paraphrase",
+        "unanswerable": false,
+        "question": "为什么 RRF 融合算法能把向量相似度和 BM25 分数合并在一起排序？平滑常数默认取多少？",
+        "intent": "multi_hop",
+        "refused": false,
+        "cited_indices": [
+          1,
+          2
+        ],
+        "invalid_citations_removed": [],
+        "top1_rerank": 0.980284,
+        "total_ms": 10451.12,
+        "faithfulness": 0.95,
+        "correctness": 1.0,
+        "judge_reason": "回答准确说明 RRF 基于排名倒数融合以消除量纲差异，并给出默认 k=60，与证据和参考答案一致；仅补充的 Top-16/Top-5 细节在片段中未完整呈现，略有超出证据。",
+        "agentic_strict_hit": true,
+        "agentic_doc_hit": true
+      },
+      {
+        "id": "Q057",
+        "category": "semantic_paraphrase",
+        "unanswerable": false,
+        "question": "如果微信支付回调因为网络抖动同一秒发了两次成功通知，订单系统怎么防止重复扣库存和记账？",
+        "intent": "single_hop",
+        "refused": false,
+        "cited_indices": [
+          1,
+          2,
+          3
+        ],
+        "invalid_citations_removed": [],
+        "top1_rerank": 0.99872,
+        "total_ms": 12497.91,
+        "faithfulness": 0.85,
+        "correctness": 0.9,
+        "judge_reason": "核心机制（Redis防重锁、唯一索引、FOR UPDATE、PAID幂等返回200）与证据和参考答案一致，但ON CONFLICT DO NOTHING、WHERE状态前置条件及网关禁止重试等细节为证据未明确给出的合理推断，属轻微超出证据。",
+        "agentic_strict_hit": true,
+        "agentic_doc_hit": true
+      },
+      {
+        "id": "Q058",
+        "category": "semantic_paraphrase",
+        "unanswerable": false,
+        "question": "如果有人拿已经刷新作废的旧 Refresh Token 再次请求换新令牌，服务端会如何处置？",
+        "intent": "single_hop",
+        "refused": false,
+        "cited_indices": [
+          1
+        ],
+        "invalid_citations_removed": [],
+        "top1_rerank": 0.997815,
+        "total_ms": 11490.5,
+        "faithfulness": 0.5,
+        "correctness": 0.9,
+        "judge_reason": "核心处置与参考答案一致，但证据[1]在“安全防重放机制：若服务端”处截断，吊销会话家族、强制重登与安全告警等细节无据可依，属部分超出证据。",
+        "agentic_strict_hit": true,
+        "agentic_doc_hit": true
+      },
+      {
+        "id": "Q059",
+        "category": "semantic_paraphrase",
+        "unanswerable": false,
+        "question": "AI 回答里如果混入了恶意的 javascript:alert(1) 链接，前端 Markdown 渲染器该怎么防御？",
+        "intent": "single_hop",
+        "refused": false,
+        "cited_indices": [
+          1,
+          2,
+          4
+        ],
+        "invalid_citations_removed": [],
+        "top1_rerank": 0.808922,
+        "total_ms": 11200.3,
+        "faithfulness": 1.0,
+        "correctness": 1.0,
+        "judge_reason": "回答完整覆盖了协议白名单、React AST 渲染、DOMPurify 兜底与 CSP 等要点，且全部有检索证据支撑，无幻觉。",
+        "agentic_strict_hit": true,
+        "agentic_doc_hit": true
+      },
+      {
+        "id": "Q060",
+        "category": "semantic_paraphrase",
+        "unanswerable": false,
+        "question": "遇到紧急 P0 线上故障又正好赶上周末封网，发版制度允许破例修复吗？",
+        "intent": "single_hop",
+        "refused": false,
+        "cited_indices": [
+          1,
+          2
+        ],
+        "invalid_citations_removed": [],
+        "top1_rerank": 0.990115,
+        "total_ms": 9023.74,
+        "faithfulness": 1.0,
+        "correctness": 1.0,
+        "judge_reason": "回答准确引用证据[1]的P0紧急热修绿色通道及24小时补齐审批与复盘要求，并正确说明封网禁令仅针对非紧急常规发版，补充的止血原则亦有证据[2]支撑，无幻觉且覆盖标准答案全部要点。",
+        "agentic_strict_hit": true,
+        "agentic_doc_hit": true
+      },
+      {
+        "id": "Q061",
+        "category": "semantic_paraphrase",
+        "unanswerable": false,
+        "question": "校招新入职的实习生能不能直接申请生产数据库查询权限？前几次上线有什么要求？",
+        "intent": "multi_hop",
+        "refused": false,
+        "cited_indices": [
+          1
+        ],
+        "invalid_citations_removed": [],
+        "top1_rerank": 0.989516,
+        "total_ms": 12386.55,
+        "faithfulness": 1.0,
+        "correctness": 1.0,
+        "judge_reason": "回答准确覆盖了生产只读权限需先通过白皮书考试、严禁申请写权限，以及新人前3次发版需导师全程结对陪同等核心要点，且所有事实均出自证据片段[1]，无幻觉。",
+        "agentic_strict_hit": true,
+        "agentic_doc_hit": true
+      },
+      {
+        "id": "Q062",
+        "category": "semantic_paraphrase",
+        "unanswerable": false,
+        "question": "不小心把 .env 里的真实大模型 API Key 推到私有 Git 仓库了，多长时间内必须处理？",
+        "intent": "single_hop",
+        "refused": false,
+        "cited_indices": [
+          1
+        ],
+        "invalid_citations_removed": [],
+        "top1_rerank": 0.974194,
+        "total_ms": 14813.91,
+        "faithfulness": 1.0,
+        "correctness": 1.0,
+        "judge_reason": "回答准确引用证据[1]，完整覆盖30分钟内轮换密钥并上报信息安全组及严禁提交至任何仓库（含私有库）的核心要点，无幻觉。",
+        "agentic_strict_hit": true,
+        "agentic_doc_hit": true
+      },
+      {
+        "id": "Q063",
+        "category": "semantic_paraphrase",
+        "unanswerable": false,
+        "question": "能不能把生产数据库备份直接导一份到测试环境拿来联调？应该怎么造测试数据？",
+        "intent": "multi_hop",
+        "refused": false,
+        "cited_indices": [
+          1
+        ],
+        "invalid_citations_removed": [],
+        "top1_rerank": 0.99237,
+        "total_ms": 16324.19,
+        "faithfulness": 1.0,
+        "correctness": 1.0,
+        "judge_reason": "回答准确引用证据，明确禁止生产备份直接还原，并完整给出仿真脚本或脱敏流水线两种合规造数方式，补充的导出审批与水印销毁条款也均有据可依。",
+        "agentic_strict_hit": true,
+        "agentic_doc_hit": true
+      },
+      {
+        "id": "Q064",
+        "category": "semantic_paraphrase",
+        "unanswerable": false,
+        "question": "把包含用户手机号或身份证号的文档上传到 RAG 知识库或发给大模型前，有什么安全红线？",
+        "intent": "single_hop",
+        "refused": false,
+        "cited_indices": [
+          1,
+          5,
+          3
+        ],
+        "invalid_citations_removed": [],
+        "top1_rerank": 0.997158,
+        "total_ms": 16118.65,
+        "faithfulness": 1.0,
+        "correctness": 1.0,
+        "judge_reason": "回答完整覆盖了未脱敏 L3/L4 数据禁止拼入外部 Prompt、RAG 入库前正则与 NER 扫描拦截明文 API Key 与身份证号等核心红线，且所有数值与条款均可在证据片段中找到依据，无幻觉。",
+        "agentic_strict_hit": true,
+        "agentic_doc_hit": true
+      },
+      {
+        "id": "Q065",
+        "category": "semantic_paraphrase",
+        "unanswerable": false,
+        "question": "后端服务打日志时必须包含哪 6 个结构化 JSON 字段？",
+        "intent": "single_hop",
+        "refused": false,
+        "cited_indices": [
+          1
+        ],
+        "invalid_citations_removed": [],
+        "top1_rerank": 0.997875,
+        "total_ms": 13171.3,
+        "faithfulness": 0.85,
+        "correctness": 0.9,
+        "judge_reason": "六个字段均与证据一致，但证据片段在 latency_ms 处被截断，event 字段的说明超出可见证据，属轻微推断。",
+        "agentic_strict_hit": true,
+        "agentic_doc_hit": true
+      },
+      {
+        "id": "Q066",
+        "category": "multi_hop",
+        "unanswerable": false,
+        "question": "对比 Redis 缓存击穿治理方案与 PostgreSQL 连接池耗尽故障复盘（INC-2026-0318）中的应急止血措施。",
+        "intent": "multi_hop",
+        "refused": false,
+        "cited_indices": [
+          1,
+          2,
+          3
+        ],
+        "invalid_citations_removed": [],
+        "top1_rerank": 0.968424,
+        "total_ms": 12443.76,
+        "faithfulness": 0.95,
+        "correctness": 0.55,
+        "judge_reason": "回答对证据片段引用准确、未编造，且诚实指出片段[2]截断；但对照标准答案漏掉了 INC-2026-0318 的 pg_terminate_backend 杀超 30s 慢查、网关降级非核心接口、PgBouncer 扩容至 80 等关键止血措施，核心要点覆盖不完整。",
+        "agentic_strict_hit": false,
+        "agentic_doc_hit": true
+      },
+      {
+        "id": "Q067",
+        "category": "multi_hop",
+        "unanswerable": false,
+        "question": "结合 FastAPI 异步规范和 2026 年故障复盘，说明为什么在 async def 里写同步阻塞代码会导致 K8s 出现 Exit Code 143？",
+        "intent": "multi_hop",
+        "refused": false,
+        "cited_indices": [
+          1,
+          3,
+          2,
+          5
+        ],
+        "invalid_citations_removed": [],
+        "top1_rerank": 0.999468,
+        "total_ms": 16163.98,
+        "faithfulness": 0.95,
+        "correctness": 0.95,
+        "judge_reason": "因果链（事件循环卡死→探针超时→SIGTERM→143）与规范整改项均准确对应证据与参考答案，仅个别细节（如CI规则、探针排查动作）超出片段可见范围，属轻微外推。",
+        "agentic_strict_hit": true,
+        "agentic_doc_hit": true
+      },
+      {
+        "id": "Q068",
+        "category": "multi_hop",
+        "unanswerable": false,
+        "question": "结合 PG 调优手册与 INC-2026-0318 复盘，PostgreSQL 服务端 max_connections、PgBouncer 默认池大小和应急扩容上限分别是多少？",
+        "intent": "multi_hop",
+        "refused": false,
+        "cited_indices": [
+          1,
+          2
+        ],
+        "invalid_citations_removed": [],
+        "top1_rerank": 0.994629,
+        "total_ms": 10892.77,
+        "faithfulness": 0.9,
+        "correctness": 0.95,
+        "judge_reason": "三项核心参数（300/40/80）均与证据一致，但补充说明中“现场将 default_pool_size 从 40 扩至 80”在片段[2]中未直接出现（片段被截断），属轻微超出证据。",
+        "agentic_strict_hit": true,
+        "agentic_doc_hit": true
+      },
+      {
+        "id": "Q069",
+        "category": "multi_hop",
+        "unanswerable": false,
+        "question": "当网关在交易高峰报 ERR_GW_5040 并且定位到是 P0 级别事故时，值班响应 SLA 和发版回滚红线分别要求几分钟内动作？",
+        "intent": "multi_hop",
+        "refused": false,
+        "cited_indices": [
+          2,
+          4,
+          3,
+          1,
+          5
+        ],
+        "invalid_citations_removed": [],
+        "top1_rerank": 0.998166,
+        "total_ms": 11723.75,
+        "faithfulness": 0.95,
+        "correctness": 1.0,
+        "judge_reason": "回答准确给出 P0 的 MTTA≤5 分钟、MTTR≤30 分钟及发版红线 3 分钟内一键回滚，核心要点完整；仅对 ERR_GW_5040 的说明属合理补充，未发现实质幻觉。",
+        "agentic_strict_hit": false,
+        "agentic_doc_hit": false
+      },
+      {
+        "id": "Q070",
+        "category": "multi_hop",
+        "unanswerable": false,
+        "question": "结合前端安全规范与数据安全白皮书，对于 L3/L4 级别的敏感机密数据（如手机号和 API Key），前端日志和后端密钥存储各有什么强制要求？",
+        "intent": "multi_hop",
+        "refused": false,
+        "cited_indices": [
+          2,
+          3,
+          1,
+          5
+        ],
+        "invalid_citations_removed": [],
+        "top1_rerank": 0.987918,
+        "total_ms": 12069.35,
+        "faithfulness": 0.85,
+        "correctness": 0.9,
+        "judge_reason": "核心要求（前端禁打印、L3 AES-256 加密脱敏、L4 KMS 托管）均与证据一致，但回答将「console.log/埋点/URL 参数禁打印」标注为引用[2]，而证据[2]仅涉及 XSS/CSP/CSRF，未提及日志打印，属引用错配；其余补充要点均有据可依。",
+        "agentic_strict_hit": true,
+        "agentic_doc_hit": true
+      },
+      {
+        "id": "Q071",
+        "category": "multi_hop",
+        "unanswerable": false,
+        "question": "在 DocMind 的 Redis 缓存设计中，Embedding 缓存和检索结果缓存的 TTL 分别是多久，且 RAG 规范对开启缓存后的 50 并发 P95 延迟门槛是多少？",
+        "intent": "multi_hop",
+        "refused": false,
+        "cited_indices": [
+          2,
+          1
+        ],
+        "invalid_citations_removed": [],
+        "top1_rerank": 0.995498,
+        "total_ms": 10977.12,
+        "faithfulness": 0.85,
+        "correctness": 0.9,
+        "judge_reason": "TTL 数值与 cache_version 绑定均有证据[2]支撑，但 50 并发 P95 ≤150ms 的门槛在片段[1]中未出现（该片段仅含召回率、MRR、忠实度等门槛），属超出证据的引用。",
+        "agentic_strict_hit": true,
+        "agentic_doc_hit": true
+      },
+      {
+        "id": "Q072",
+        "category": "multi_hop",
+        "unanswerable": false,
+        "question": "结合 K8s 排障手册与发版审批规范，灰度发布期间如果 Pod 出现 Exit Code 137 应该如何处理？",
+        "intent": "multi_hop",
+        "refused": false,
+        "cited_indices": [
+          2,
+          1,
+          3
+        ],
+        "invalid_citations_removed": [],
+        "top1_rerank": 0.996682,
+        "total_ms": 11299.44,
+        "faithfulness": 1.0,
+        "correctness": 1.0,
+        "judge_reason": "回答准确覆盖了 Exit Code 137 为 OOMKilled、触发自动回滚红线、3 分钟内一键回滚、排查内存泄漏、调大 limits.memory 及 batch_size 限制在 16 以内等全部核心要点，且所有事实均可在检索证据中找到依据。",
+        "agentic_strict_hit": true,
+        "agentic_doc_hit": true
+      },
+      {
+        "id": "Q073",
+        "category": "multi_hop",
+        "unanswerable": false,
+        "question": "订单支付模块使用 Redis 做防重锁时，应该部署在哪类 Redis 集群上，以及释放锁要用什么方式？",
+        "intent": "multi_hop",
+        "refused": false,
+        "cited_indices": [
+          3,
+          1,
+          2,
+          5
+        ],
+        "invalid_citations_removed": [],
+        "top1_rerank": 0.936223,
+        "total_ms": 11014.51,
+        "faithfulness": 1.0,
+        "correctness": 1.0,
+        "judge_reason": "回答准确指出应部署在物理隔离的锁与会话集群（noeviction/volatile-lru + AOF everysec），并给出校验 owner token 的原子 Lua 释放脚本，全部要点有据可依且覆盖完整。",
+        "agentic_strict_hit": true,
+        "agentic_doc_hit": true
+      },
+      {
+        "id": "Q074",
+        "category": "multi_hop",
+        "unanswerable": false,
+        "question": "对比 INC-2026-0604 缓存击穿复盘与 Redis 规范，该故障漏掉了哪两项核心防击穿和防雪崩配置？",
+        "intent": "multi_hop",
+        "refused": false,
+        "cited_indices": [
+          1,
+          2,
+          3
+        ],
+        "invalid_citations_removed": [],
+        "top1_rerank": 0.984322,
+        "total_ms": 8746.59,
+        "faithfulness": 1.0,
+        "correctness": 1.0,
+        "judge_reason": "回答准确列出±15% TTL随机抖动与分布式互斥锁/逻辑过期异步续约两项缺失配置，数值与命令均出自证据[1]，并如实说明规范片段无正文，无幻觉。",
+        "agentic_strict_hit": true,
+        "agentic_doc_hit": true
+      },
+      {
+        "id": "Q075",
+        "category": "multi_hop",
+        "unanswerable": false,
+        "question": "结合网关规范和链路追踪手册，HTTP 入口缺失 traceparent 时网关会怎么做？",
+        "intent": "multi_hop",
+        "refused": false,
+        "cited_indices": [
+          1
+        ],
+        "invalid_citations_removed": [],
+        "top1_rerank": 0.93486,
+        "total_ms": 11467.14,
+        "faithfulness": 0.95,
+        "correctness": 0.75,
+        "judge_reason": "回答准确覆盖了自动生成 trace_id 并注入 X-Trace-Id 响应头，但未提及网关路由需开启 inject_traceparent: true 及 W3C 格式 trace_id 透传下游这一关键配置要点。",
+        "agentic_strict_hit": false,
+        "agentic_doc_hit": true
+      },
+      {
+        "id": "Q076",
+        "category": "multi_hop",
+        "unanswerable": false,
+        "question": "一个 L0 核心交易服务（如支付下单）上生产发版，审批签字链和网关限流/超时基线分别有什么要求？",
+        "intent": "multi_hop",
+        "refused": false,
+        "cited_indices": [
+          3,
+          1,
+          2
+        ],
+        "invalid_citations_removed": [],
+        "top1_rerank": 0.970186,
+        "total_ms": 11810.75,
+        "faithfulness": 0.85,
+        "correctness": 0.9,
+        "judge_reason": "核心审批链（含 L0 额外会签 SRE）与限流/超时基线（800 QPS、burst 1600、3000ms）均准确覆盖，但第一级审批细节、timeout_ms/retry_on 显式声明及非幂等写接口自动重试禁令在检索片段中无直接依据，属轻微超出证据。",
+        "agentic_strict_hit": true,
+        "agentic_doc_hit": true
+      },
+      {
+        "id": "Q077",
+        "category": "multi_hop",
+        "unanswerable": false,
+        "question": "在搭建 RAG 知识库服务时，pgvector 索引构建参数与 RAG 规范里的检索召回链路是如何配合的？",
+        "intent": "multi_hop",
+        "refused": false,
+        "cited_indices": [
+          1,
+          3,
+          4,
+          5
+        ],
+        "invalid_citations_removed": [],
+        "top1_rerank": 0.886198,
+        "total_ms": 11703.12,
+        "faithfulness": 0.85,
+        "correctness": 0.85,
+        "judge_reason": "核心链路（HNSW 稠密 Top-20 + BM25 Top-20 + RRF k=60 + bge-reranker-base 精排 Top-5）与 L2 归一化、m=16/ef_construction=64 等要点均与证据一致，但回答补充了证据片段未完整展示的中/大规模参数表、RRF Top-16 与 Sigmoid 映射等细节，存在超出可见证据的推断。",
+        "agentic_strict_hit": true,
+        "agentic_doc_hit": true
+      },
+      {
+        "id": "Q078",
+        "category": "multi_hop",
+        "unanswerable": false,
+        "question": "前端消费 FastAPI SSE 流式回答时，前后端各自要做什么防止代理缓冲和连接泄露？",
+        "intent": "multi_hop",
+        "refused": false,
+        "cited_indices": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "invalid_citations_removed": [],
+        "top1_rerank": 0.961814,
+        "total_ms": 10319.25,
+        "faithfulness": 0.95,
+        "correctness": 1.0,
+        "judge_reason": "回答完整覆盖后端响应头与 Nginx 关闭缓冲、前端 AbortController 中断等核心要点，引用均来自证据片段；仅补充的 asyncio.to_thread 细节在片段[4]中被截断，属轻微超出证据。",
+        "agentic_strict_hit": true,
+        "agentic_doc_hit": true
+      },
+      {
+        "id": "Q079",
+        "category": "multi_hop",
+        "unanswerable": false,
+        "question": "如果新人不小心把生产 API Key 提交到了 Git 仓库，依据发版规范和数据安全白皮书，该密钥属于什么安全等级、需要在多久内完成轮换？",
+        "intent": "multi_hop",
+        "refused": false,
+        "cited_indices": [
+          2,
+          1
+        ],
+        "invalid_citations_removed": [],
+        "top1_rerank": 0.997322,
+        "total_ms": 9921.12,
+        "faithfulness": 1.0,
+        "correctness": 1.0,
+        "judge_reason": "回答准确引用证据：LLM API Key 属 L4 机密数据（托管 KMS），违规提交须 30 分钟内轮换并上报信息安全组，与标准答案完全一致。",
+        "agentic_strict_hit": true,
+        "agentic_doc_hit": true
+      },
+      {
+        "id": "Q080",
+        "category": "multi_hop",
+        "unanswerable": false,
+        "question": "FastAPI 服务在 K8s 上做滚动发布时，就绪探针和 preStop 钩子怎么配合才能保证 0 条 502？",
+        "intent": "multi_hop",
+        "refused": false,
+        "cited_indices": [
+          2,
+          1,
+          3,
+          4
+        ],
+        "invalid_citations_removed": [],
+        "top1_rerank": 0.995621,
+        "total_ms": 11735.99,
+        "faithfulness": 0.85,
+        "correctness": 0.9,
+        "judge_reason": "核心要点（就绪探针校验连接池与模型、preStop sleep 5、terminationGracePeriodSeconds 45、排空长连接）均准确覆盖且有据可依，但参考配置中 readinessProbe 的 path/port 等细节在证据片段中被截断，属轻微超出证据。",
+        "agentic_strict_hit": true,
+        "agentic_doc_hit": true
+      },
+      {
+        "id": "Q081",
+        "category": "multi_hop",
+        "unanswerable": false,
+        "question": "对账发现一笔 8000 元的 SHORT_CHANNEL 渠道短款，按对账指南和 SLA 手册该如何定级、响应和审批？",
+        "intent": "multi_hop",
+        "refused": false,
+        "cited_indices": [
+          2,
+          3,
+          1
+        ],
+        "invalid_citations_removed": [],
+        "top1_rerank": 0.869053,
+        "total_ms": 13903.6,
+        "faithfulness": 0.9,
+        "correctness": 0.95,
+        "judge_reason": "核心定级、冻结、SLA 与双签审批均准确覆盖；但“45 分钟未定位升级架构师”在证据片段[3]中被截断，无法核实，属轻微超出证据。",
+        "agentic_strict_hit": true,
+        "agentic_doc_hit": true
+      },
+      {
+        "id": "Q082",
+        "category": "multi_hop",
+        "unanswerable": false,
+        "question": "DocMind 后端同时配置了 PostgreSQL 连接池和 Uvicorn Worker，两者在 FastAPI 规范和 PG 调优手册中各有什么容量约束？",
+        "intent": "multi_hop",
+        "refused": false,
+        "cited_indices": [
+          1,
+          3
+        ],
+        "invalid_citations_removed": [],
+        "top1_rerank": 0.652665,
+        "total_ms": 12713.64,
+        "faithfulness": 0.95,
+        "correctness": 0.95,
+        "judge_reason": "回答准确覆盖了含本地模型服务 1-2 个 Worker、单容器 PG 连接池 max_size=20、服务端 max_connections=300 及 15 个超级用户保留槽位等核心约束，并补充了 PgBouncer 与超时配置，均与证据一致；仅“单容器并发数不得超过数据库侧配额”一句在证据片段中未完整呈现，属轻微超出。",
+        "agentic_strict_hit": true,
+        "agentic_doc_hit": true
+      },
+      {
+        "id": "Q083",
+        "category": "multi_hop",
+        "unanswerable": false,
+        "question": "网关 L2 离线报表导出接口如果被用户用来批量导出 2000 条含手机号的订单明细，需要满足哪两项网关和安全管控要求？",
+        "intent": "single_hop",
+        "refused": false,
+        "cited_indices": [
+          2,
+          1,
+          3
+        ],
+        "invalid_citations_removed": [],
+        "top1_rerank": 0.860448,
+        "total_ms": 11551.41,
+        "faithfulness": 0.85,
+        "correctness": 0.95,
+        "judge_reason": "核心两项要求（60 QPS/120 burst/8000ms 与 >1000 条 L3 导出需总监+信安委审批、水印、7 天销毁）均准确覆盖，但补充了证据未支持的“返回 Retry-After 响应头”“显式声明 timeout_ms 与 retry_on”等细节，属轻微超出证据。",
+        "agentic_strict_hit": true,
+        "agentic_doc_hit": true
+      },
+      {
+        "id": "Q084",
+        "category": "multi_hop",
+        "unanswerable": false,
+        "question": "前端工作台做高危操作（如删除知识库）时，前后端鉴权和缓存版本管理分别要执行什么机制？",
+        "intent": "multi_hop",
+        "refused": false,
+        "cited_indices": [
+          1,
+          2,
+          4
+        ],
+        "invalid_citations_removed": [],
+        "top1_rerank": 0.50601,
+        "total_ms": 15964.77,
+        "faithfulness": 0.55,
+        "correctness": 0.5,
+        "judge_reason": "回答准确覆盖了缓存版本递增与禁止 KEYS *，但未提及高危操作必需的 Origin/Referer 与 X-CSRF-Token 校验，且部分细节（如防重放吊销会话家族、Key 五段式示例）超出检索证据。",
+        "agentic_strict_hit": false,
+        "agentic_doc_hit": true
+      },
+      {
+        "id": "Q085",
+        "category": "multi_hop",
+        "unanswerable": false,
+        "question": "部署含本地 Embedding/Rerank 模型的 RAG 服务时，FastAPI 建议开几个 Worker，以及 RAG 上线准入门槛对 Faithfulness 和拒答率的要求分别是多少？",
+        "intent": "multi_hop",
+        "refused": false,
+        "cited_indices": [
+          2,
+          1
+        ],
+        "invalid_citations_removed": [],
+        "top1_rerank": 0.994149,
+        "total_ms": 15455.37,
+        "faithfulness": 0.95,
+        "correctness": 1.0,
+        "judge_reason": "回答准确覆盖了 Worker 数 1 或 2、Faithfulness ≥ 0.85 与拒答率 ≥ 90% 等核心要点，且均有检索证据支撑；仅拒答率治理手段细节在片段中被截断，忠实度略扣。",
+        "agentic_strict_hit": true,
+        "agentic_doc_hit": true
+      },
+      {
+        "id": "Q086",
+        "category": "unanswerable",
+        "unanswerable": true,
+        "question": "量子计算中的拓扑量子比特和表面码纠错原理是什么？",
+        "intent": "multi_hop",
+        "refused": true,
+        "cited_indices": [],
+        "invalid_citations_removed": [],
+        "top1_rerank": 0.002935,
+        "total_ms": 16291.43
+      },
+      {
+        "id": "Q087",
+        "category": "unanswerable",
+        "unanswerable": true,
+        "question": "星云平台 2026 年第四季度的营业收入、毛利率和净利润分别是多少亿元？",
+        "intent": "single_hop",
+        "refused": true,
+        "cited_indices": [],
+        "invalid_citations_removed": [],
+        "top1_rerank": 0.023986,
+        "total_ms": 12780.67
+      },
+      {
+        "id": "Q088",
+        "category": "unanswerable",
+        "unanswerable": true,
+        "question": "星云平台北京总部园区员工食堂早餐和夜宵的开放时间与餐补标准是多少？",
+        "intent": "multi_hop",
+        "refused": true,
+        "cited_indices": [],
+        "invalid_citations_removed": [],
+        "top1_rerank": 0.006832,
+        "total_ms": 8245.84
+      },
+      {
+        "id": "Q089",
+        "category": "unanswerable",
+        "unanswerable": true,
+        "question": "星云平台正式员工的带薪年假天数是如何按司龄阶梯计算的？",
+        "intent": "single_hop",
+        "refused": true,
+        "cited_indices": [],
+        "invalid_citations_removed": [],
+        "top1_rerank": 0.066141,
+        "total_ms": 7756.78
+      },
+      {
+        "id": "Q090",
+        "category": "unanswerable",
+        "unanswerable": true,
+        "question": "如何在 iOS SwiftUI 客户端集成 Apple Pay 商户证书与 PassKit 回调？",
+        "intent": "single_hop",
+        "refused": true,
+        "cited_indices": [],
+        "invalid_citations_removed": [],
+        "top1_rerank": 0.003148,
+        "total_ms": 9284.24
+      },
+      {
+        "id": "Q091",
+        "category": "unanswerable",
+        "unanswerable": true,
+        "question": "明天哈尔滨和北京的天气预报以及 PM2.5 空气质量指数是多少？",
+        "intent": "multi_hop",
+        "refused": true,
+        "cited_indices": [],
+        "invalid_citations_removed": [],
+        "top1_rerank": 3.7e-05,
+        "total_ms": 9427.36
+      },
+      {
+        "id": "Q092",
+        "category": "unanswerable",
+        "unanswerable": true,
+        "question": "Apache Flink 2.0 中 Checkpoint Barrier 对齐与非对齐模式的性能差异是什么？",
+        "intent": "single_hop",
+        "refused": true,
+        "cited_indices": [],
+        "invalid_citations_removed": [],
+        "top1_rerank": 0.006194,
+        "total_ms": 9483.27
+      },
+      {
+        "id": "Q093",
+        "category": "unanswerable",
+        "unanswerable": true,
+        "question": "星云平台首席执行官（CEO）的个人履历和创业背景是什么？",
+        "intent": "single_hop",
+        "refused": true,
+        "cited_indices": [],
+        "invalid_citations_removed": [],
+        "top1_rerank": 0.009386,
+        "total_ms": 9549.8
+      },
+      {
+        "id": "Q094",
+        "category": "unanswerable",
+        "unanswerable": true,
+        "question": "自动驾驶激光雷达点云 BEVFormer 模型的时空注意力机制公式是什么？",
+        "intent": "single_hop",
+        "refused": true,
+        "cited_indices": [],
+        "invalid_citations_removed": [],
+        "top1_rerank": 0.011162,
+        "total_ms": 8785.7
+      },
+      {
+        "id": "Q095",
+        "category": "unanswerable",
+        "unanswerable": true,
+        "question": "员工差旅报销规范里，一线城市酒店住宿费和高铁座次的报销上限各是多少元？",
+        "intent": "multi_hop",
+        "refused": true,
+        "cited_indices": [],
+        "invalid_citations_removed": [],
+        "top1_rerank": 0.000306,
+        "total_ms": 8385.29
+      },
+      {
+        "id": "Q096",
+        "category": "unanswerable",
+        "unanswerable": true,
+        "question": "Rust 语言的生命周期标注与借用检查器 NLL 算法在编译器里是怎么实现的？",
+        "intent": "single_hop",
+        "refused": true,
+        "cited_indices": [],
+        "invalid_citations_removed": [],
+        "top1_rerank": 0.013822,
+        "total_ms": 9040.92
+      },
+      {
+        "id": "Q097",
+        "category": "unanswerable",
+        "unanswerable": true,
+        "question": "星云平台 2025 年校招笔试算法题的完整题解和通过分数线是多少？",
+        "intent": "multi_hop",
+        "refused": true,
+        "cited_indices": [
+          5,
+          1
+        ],
+        "invalid_citations_removed": [],
+        "top1_rerank": 0.492569,
+        "total_ms": 10225.41
+      },
+      {
+        "id": "Q098",
+        "category": "unanswerable",
+        "unanswerable": true,
+        "question": "Kafka KRaft 协议取代 ZooKeeper 后的元数据快照压缩间隔默认值是多少？",
+        "intent": "single_hop",
+        "refused": true,
+        "cited_indices": [],
+        "invalid_citations_removed": [],
+        "top1_rerank": 0.001613,
+        "total_ms": 8893.92
+      },
+      {
+        "id": "Q099",
+        "category": "unanswerable",
+        "unanswerable": true,
+        "question": "如何用 Blender Python API 批量烘焙法线贴图并导出 glTF 2.0 骨骼动画？",
+        "intent": "multi_hop",
+        "refused": true,
+        "cited_indices": [],
+        "invalid_citations_removed": [],
+        "top1_rerank": 0.002067,
+        "total_ms": 10204.68
+      },
+      {
+        "id": "Q100",
+        "category": "unanswerable",
+        "unanswerable": true,
+        "question": "新能源汽车固态电池硫化物电解质的室温离子电导率最新纪录是多少？",
+        "intent": "single_hop",
+        "refused": true,
+        "cited_indices": [],
+        "invalid_citations_removed": [],
+        "top1_rerank": 0.000496,
+        "total_ms": 8961.21
+      }
+    ]
+  }
+}

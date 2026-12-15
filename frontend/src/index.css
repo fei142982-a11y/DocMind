@@ -1,0 +1,46 @@
+@import "tailwindcss";
+
+@layer base {
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", sans-serif;
+    background-color: #f8fafc;
+    color: #0f172a;
+  }
+
+  code, pre {
+    font-family: "JetBrains Mono", "Cascadia Code", "Fira Code", Consolas, monospace;
+  }
+}
+
+/* Smooth custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
+
+@keyframes pulseHighlight {
+  0% {
+    background-color: #fde047;
+    box-shadow: 0 0 0 4px rgba(250, 204, 21, 0.45);
+  }
+  100% {
+    background-color: #fef08a;
+    box-shadow: 0 0 0 1px rgba(234, 179, 8, 0.5);
+  }
+}
+
+.citation-mark-active {
+  animation: pulseHighlight 1.1s ease-out forwards;
+  border-radius: 4px;
+  padding: 1px 2px;
+}

@@ -1,0 +1,35 @@
+{
+  "timestamp": "2026-12-15T11:35:21.656572",
+  "cache_backend": "redis",
+  "no_cache": {
+    "total_requests": 100,
+    "concurrency": 50,
+    "use_cache": false,
+    "errors": 0,
+    "cache_hits": 0,
+    "cache_hit_rate_pct": 0.0,
+    "wall_time_sec": 205.64,
+    "qps": 0.49,
+    "avg_ms": 78033.55,
+    "p50_ms": 98722.64,
+    "p95_ms": 106793.41,
+    "p99_ms": 106971.15
+  },
+  "with_cache": {
+    "total_requests": 100,
+    "concurrency": 50,
+    "use_cache": true,
+    "errors": 0,
+    "cache_hits": 100,
+    "cache_hit_rate_pct": 100.0,
+    "wall_time_sec": 0.294,
+    "qps": 339.97,
+    "avg_ms": 125.37,
+    "p50_ms": 89.8,
+    "p95_ms": 256.96,
+    "p99_ms": 277.84
+  },
+  "avg_latency_reduction_pct": 99.84,
+  "p95_latency_reduction_pct": 99.76,
+  "qps_speedup_x": 693.82
+}

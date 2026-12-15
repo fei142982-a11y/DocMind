@@ -1,0 +1,1385 @@
+[
+  {
+    "id": "Q001",
+    "category": "exact_term",
+    "unanswerable": false,
+    "question": "网关报 ERR_GW_4291 错误码是什么原因，应急放宽限流用什么命令？",
+    "expected_files": [
+      "01_api_gateway_rate_limit.md"
+    ],
+    "expected_keywords": [
+      "ERR_GW_4291",
+      "nebula-ctl"
+    ],
+    "reference_answer": "ERR_GW_4291 是单租户令牌桶限流触发（HTTP 429），排查确认非恶意请求且下游资源充足后，使用 nebula-ctl rate-limit override 下发带 ttl 的临时提额。"
+  },
+  {
+    "id": "Q002",
+    "category": "exact_term",
+    "unanswerable": false,
+    "question": "ERR_GW_5032 错误码在什么条件下会触发，熔断窗口默认多少秒？",
+    "expected_files": [
+      "01_api_gateway_rate_limit.md"
+    ],
+    "expected_keywords": [
+      "ERR_GW_5032",
+      "30"
+    ],
+    "reference_answer": "ERR_GW_5032 表示上游熔断器处于 Open/Half-Open 拒绝态，当上游连续 10s 内 5xx 比例超 30% 时触发，熔断窗口默认 30 秒。"
+  },
+  {
+    "id": "Q003",
+    "category": "exact_term",
+    "unanswerable": false,
+    "question": "返回 ERR_GW_4018 通常是由什么配置或缓存问题导致的？",
+    "expected_files": [
+      "01_api_gateway_rate_limit.md"
+    ],
+    "expected_keywords": [
+      "ERR_GW_4018",
+      "kid"
+    ],
+    "reference_answer": "ERR_GW_4018 是 JWT kid 密钥轮换签名不匹配，常见于客户端携带旧版签发密钥缓存未刷新或网关 JWKS 缓存延迟。"
+  },
+  {
+    "id": "Q004",
+    "category": "exact_term",
+    "unanswerable": false,
+    "question": "ERR_GW_5040 对应的 HTTP 状态码和默认超时上限是多少？",
+    "expected_files": [
+      "01_api_gateway_rate_limit.md"
+    ],
+    "expected_keywords": [
+      "ERR_GW_5040",
+      "8000ms"
+    ],
+    "reference_answer": "ERR_GW_5040 对应 HTTP 504 网关等待上游响应超时，默认上限 8000ms。"
+  },
+  {
+    "id": "Q005",
+    "category": "exact_term",
+    "unanswerable": false,
+    "question": "pgvector 0.8 多租户过滤为什么要设置 hnsw.iterative_scan 为 relaxed_order？",
+    "expected_files": [
+      "02_postgresql_pgvector_tuning.md"
+    ],
+    "expected_keywords": [
+      "iterative_scan",
+      "relaxed_order"
+    ],
+    "reference_answer": "防止传统 HNSW 后过滤在多租户小占比知识库下出现召回塌陷，开启 hnsw.iterative_scan='relaxed_order' 后不足 LIMIT 会沿图继续扩展。"
+  },
+  {
+    "id": "Q006",
+    "category": "exact_term",
+    "unanswerable": false,
+    "question": "PostgreSQL 规范中 idle_in_transaction_session_timeout 和 superuser_reserved_connections 分别配多少？",
+    "expected_files": [
+      "02_postgresql_pgvector_tuning.md"
+    ],
+    "expected_keywords": [
+      "idle_in_transaction_session_timeout",
+      "15000ms",
+      "15"
+    ],
+    "reference_answer": "idle_in_transaction_session_timeout 设为 15000ms，superuser_reserved_connections 保留 15 个应急槽位。"
+  },
+  {
+    "id": "Q007",
+    "category": "exact_term",
+    "unanswerable": false,
+    "question": "为什么生产环境严禁在 Redis 里执行 KEYS *，DocMind 用什么机制替代缓存清理？",
+    "expected_files": [
+      "03_redis_cache_architecture.md"
+    ],
+    "expected_keywords": [
+      "KEYS *",
+      "cache_version"
+    ],
+    "reference_answer": "KEYS * 会阻塞 Redis 单线程主循环引发全站抖动；DocMind 在 Key 中嵌入 cache_version，文档增删时原子递增版本号实现逻辑失效。"
+  },
+  {
+    "id": "Q008",
+    "category": "exact_term",
+    "unanswerable": false,
+    "question": "FastAPI 返回 SSE 流式响应时为什么要设置 X-Accel-Buffering: no？",
+    "expected_files": [
+      "04_fastapi_sse_engineering.md"
+    ],
+    "expected_keywords": [
+      "X-Accel-Buffering",
+      "proxy_buffering"
+    ],
+    "reference_answer": "防止 Nginx 反向代理缓冲流式响应导致前端长时间白屏后一次性吐出全部文本，同时 Nginx 需配置 proxy_buffering off。"
+  },
+  {
+    "id": "Q009",
+    "category": "exact_term",
+    "unanswerable": false,
+    "question": "Kubernetes Pod 出现 Exit Code 137 和 OOMKilled 时如何紧急止血？",
+    "expected_files": [
+      "05_kubernetes_troubleshooting_runbook.md"
+    ],
+    "expected_keywords": [
+      "137",
+      "OOMKilled"
+    ],
+    "reference_answer": "Exit Code 137 表示突破 limits.memory 被内核强杀；应急可上调 limits.memory（保持 requests>=70% limits）并将向量化 batch_size 限制在 16 以内。"
+  },
+  {
+    "id": "Q010",
+    "category": "exact_term",
+    "unanswerable": false,
+    "question": "容器退出码 139（SIGSEGV）在排障手册中通常指向什么原因？",
+    "expected_files": [
+      "05_kubernetes_troubleshooting_runbook.md"
+    ],
+    "expected_keywords": [
+      "139",
+      "SIGSEGV"
+    ],
+    "reference_answer": "Exit Code 139 是 SIGSEGV 非法内存段错误，常由 C/C++ 原生扩展（PyMuPDF/ONNX/JNI）与基础镜像 glibc 或架构不兼容引起。"
+  },
+  {
+    "id": "Q011",
+    "category": "exact_term",
+    "unanswerable": false,
+    "question": "Pod 退出码 143（SIGTERM）常见触发原因是什么？",
+    "expected_files": [
+      "05_kubernetes_troubleshooting_runbook.md"
+    ],
+    "expected_keywords": [
+      "143",
+      "SIGTERM"
+    ],
+    "reference_answer": "Exit Code 143 表示收到 K8s 优雅终止信号 SIGTERM，常因 livenessProbe 存活探针连续失败触发重启。"
+  },
+  {
+    "id": "Q012",
+    "category": "exact_term",
+    "unanswerable": false,
+    "question": "OpenTelemetry 规范要求透传的 traceparent 请求头格式是什么？",
+    "expected_files": [
+      "06_observability_sla_oncall.md"
+    ],
+    "expected_keywords": [
+      "traceparent",
+      "trace_id"
+    ],
+    "reference_answer": "遵循 W3C Trace Context，格式为 00-<32位trace_id>-<16位span_id>-01，入口未携带时由网关自动生成并注入 X-Trace-Id。"
+  },
+  {
+    "id": "Q013",
+    "category": "exact_term",
+    "unanswerable": false,
+    "question": "RAG 工程规范里 RERANK_MIN_SCORE 默认阈值是多少，用来解决什么问题？",
+    "expected_files": [
+      "07_rag_engineering_evaluation.md"
+    ],
+    "expected_keywords": [
+      "RERANK_MIN_SCORE",
+      "0.15"
+    ],
+    "reference_answer": "RERANK_MIN_SCORE 默认 0.15，用于在 Cross-Encoder 精排后对低置信检索触发前置拒答，防止模型编造幻觉。"
+  },
+  {
+    "id": "Q014",
+    "category": "exact_term",
+    "unanswerable": false,
+    "question": "支付流水表的幂等唯一索引 uk_order_pay_req 由哪两个字段组成？",
+    "expected_files": [
+      "08_order_payment_reconciliation.md"
+    ],
+    "expected_keywords": [
+      "uk_order_pay_req",
+      "channel_trade_no"
+    ],
+    "reference_answer": "uk_order_pay_req 建立在 (order_id, channel_trade_no) 上，配合 Redis 防重锁和 FOR UPDATE 防止支付回调重复扣款记账。"
+  },
+  {
+    "id": "Q015",
+    "category": "exact_term",
+    "unanswerable": false,
+    "question": "T+1 对账发现 LONG_CHANNEL 和 SHORT_CHANNEL 分别怎么处置？",
+    "expected_files": [
+      "08_order_payment_reconciliation.md"
+    ],
+    "expected_keywords": [
+      "LONG_CHANNEL",
+      "SHORT_CHANNEL"
+    ],
+    "reference_answer": "LONG_CHANNEL（渠道长款）二次查单确认后异步补单至 PAID 或超时原路退款；SHORT_CHANNEL（渠道短款）立即冻结发货与提现权限并派发 P1 资损排查单。"
+  },
+  {
+    "id": "Q016",
+    "category": "exact_term",
+    "unanswerable": false,
+    "question": "INC-2026-0318 故障发生的原因和影响面是什么？",
+    "expected_files": [
+      "10_incident_postmortems_2026.md"
+    ],
+    "expected_keywords": [
+      "INC-2026-0318",
+      "300"
+    ],
+    "reference_answer": "INC-2026-0318 因大促专题页慢 SQL 缺复合索引且绕过 5000ms statement_timeout，占满 PG 主库 300 个连接槽位，影响华东区 42% 交易下单 22 分钟。"
+  },
+  {
+    "id": "Q017",
+    "category": "exact_term",
+    "unanswerable": false,
+    "question": "INC-2026-0604 故障是哪个热点 Key 过期触发的，瞬间打穿了多少 QPS？",
+    "expected_files": [
+      "10_incident_postmortems_2026.md"
+    ],
+    "expected_keywords": [
+      "INC-2026-0604",
+      "promo:home:banner:v1",
+      "1.8"
+    ],
+    "reference_answer": "由首页活动配置 Key promo:home:banner:v1 在零点整过期且未配互斥锁与逻辑过期触发，瞬间 1.8 万 QPS 打穿至数据库。"
+  },
+  {
+    "id": "Q018",
+    "category": "exact_term",
+    "unanswerable": false,
+    "question": "INC-2026-0822 故障中为什么 FastAPI 容器会不断报 Exit Code 143？",
+    "expected_files": [
+      "10_incident_postmortems_2026.md"
+    ],
+    "expected_keywords": [
+      "INC-2026-0822",
+      "143",
+      "requests.post"
+    ],
+    "reference_answer": "在 async def chat_stream 中直接同步调用本地 Embedding 推理与 requests.post 卡死 asyncio 事件循环，导致 /healthz 连续超时被 K8s 发送 SIGTERM（143）重启。"
+  },
+  {
+    "id": "Q019",
+    "category": "exact_term",
+    "unanswerable": false,
+    "question": "前端安全规范里为什么禁止把 Access Token 存进 localStorage？",
+    "expected_files": [
+      "09_frontend_auth_security.md"
+    ],
+    "expected_keywords": [
+      "localStorage",
+      "XSS"
+    ],
+    "reference_answer": "防止发生 XSS 注入时攻击者一次性读取 localStorage 窃取令牌；Access Token（15 分钟）仅存内存状态变量。"
+  },
+  {
+    "id": "Q020",
+    "category": "exact_term",
+    "unanswerable": false,
+    "question": "Redis 缓存穿透里空值短缓存写入的哨兵值和 TTL 分别是多少？",
+    "expected_files": [
+      "03_redis_cache_architecture.md"
+    ],
+    "expected_keywords": [
+      "__NULL__",
+      "60s"
+    ],
+    "reference_answer": "写入哨兵占位值 __NULL__ 并设置 60s 短过期时间，同时高危公开查询前置误判率 0.001 的布隆过滤器。"
+  },
+  {
+    "id": "Q021",
+    "category": "table_and_code",
+    "unanswerable": false,
+    "question": "L0 核心交易、L1 常规业务、L2 离线报表在网关的默认 QPS 上限和上游读超时分别是多少？",
+    "expected_files": [
+      "01_api_gateway_rate_limit.md"
+    ],
+    "expected_keywords": [
+      "800",
+      "300",
+      "60",
+      "3000"
+    ],
+    "reference_answer": "L0: 800 QPS / 3000ms；L1: 300 QPS / 5000ms；L2: 60 QPS / 8000ms。"
+  },
+  {
+    "id": "Q022",
+    "category": "table_and_code",
+    "unanswerable": false,
+    "question": "网关熔断器 YAML 配置模板中，触发熔断的慢调用耗时阈值、慢调用比例和半开探测请求数分别是多少？",
+    "expected_files": [
+      "01_api_gateway_rate_limit.md"
+    ],
+    "expected_keywords": [
+      "1500",
+      "0.50",
+      "5"
+    ],
+    "reference_answer": "slow_call_ms=1500ms，slow_call_rate_threshold=0.50，half_open_probe_requests=5，需全部成功才恢复 Closed。"
+  },
+  {
+    "id": "Q023",
+    "category": "table_and_code",
+    "unanswerable": false,
+    "question": "pgvector HNSW 索引在 10 万到 200 万条中规模场景下，m、ef_construction、ef_search 和 maintenance_work_mem 推荐怎么配？",
+    "expected_files": [
+      "02_postgresql_pgvector_tuning.md"
+    ],
+    "expected_keywords": [
+      "16",
+      "128",
+      "80",
+      "2 GB"
+    ],
+    "reference_answer": "m=16，ef_construction=128，hnsw.ef_search=80-100，maintenance_work_mem 建议 2 GB。"
+  },
+  {
+    "id": "Q024",
+    "category": "table_and_code",
+    "unanswerable": false,
+    "question": "超过 200 万条大规模向量分块时，HNSW 索引参数 m 和 ef_construction 推荐值是多少？",
+    "expected_files": [
+      "02_postgresql_pgvector_tuning.md"
+    ],
+    "expected_keywords": [
+      "24",
+      "200",
+      "120"
+    ],
+    "reference_answer": "m=24，ef_construction=200，hnsw.ef_search=120-160，maintenance_work_mem 建议 4GB-8GB。"
+  },
+  {
+    "id": "Q025",
+    "category": "table_and_code",
+    "unanswerable": false,
+    "question": "Redis 纯缓存集群和锁/会话集群的 maxmemory-policy 与大 Key 红线分别是多少？",
+    "expected_files": [
+      "03_redis_cache_architecture.md"
+    ],
+    "expected_keywords": [
+      "allkeys-lru",
+      "10 KB",
+      "5000"
+    ],
+    "reference_answer": "纯缓存集群用 allkeys-lru，String<=10KB、集合元素<=5000；锁与会话集群用 noeviction 或 volatile-lru，开启 AOF everysec，String<=4KB。"
+  },
+  {
+    "id": "Q026",
+    "category": "table_and_code",
+    "unanswerable": false,
+    "question": "Redis 安全释放分布式锁的 Lua 脚本核心逻辑是什么？",
+    "expected_files": [
+      "03_redis_cache_architecture.md"
+    ],
+    "expected_keywords": [
+      "redis.call",
+      "GET",
+      "DEL"
+    ],
+    "reference_answer": "通过 Lua 脚本原子比较 GET KEYS[1] 与传入的 ARGV[1] token，仅在相等时调用 DEL 删除锁，防止误删他人新锁。"
+  },
+  {
+    "id": "Q027",
+    "category": "table_and_code",
+    "unanswerable": false,
+    "question": "含本地 Embedding/Rerank 模型的 FastAPI 服务建议开几个 Uvicorn Worker，就绪探针 initialDelaySeconds 设多少？",
+    "expected_files": [
+      "04_fastapi_sse_engineering.md"
+    ],
+    "expected_keywords": [
+      "1",
+      "20",
+      "1.2GB"
+    ],
+    "reference_answer": "建议开 1 或 2 个 Worker（每个进程本地模型常驻约 1.2GB 内存），/readyz 就绪探针 initialDelaySeconds 设为 20 秒。"
+  },
+  {
+    "id": "Q028",
+    "category": "table_and_code",
+    "unanswerable": false,
+    "question": "Kubernetes 滚动发布防 502 配置中，terminationGracePeriodSeconds 和 preStop 休眠时间分别是多少秒？",
+    "expected_files": [
+      "05_kubernetes_troubleshooting_runbook.md"
+    ],
+    "expected_keywords": [
+      "45",
+      "sleep 5"
+    ],
+    "reference_answer": "terminationGracePeriodSeconds 设为 45 秒，lifecycle.preStop 执行 sleep 5，确保 Endpoint 摘除后再排空在途连接。"
+  },
+  {
+    "id": "Q029",
+    "category": "table_and_code",
+    "unanswerable": false,
+    "question": "值班手册里 P0 和 P1 故障的首次响应 SLA（MTTA）与止血恢复目标（MTTR）分别是多少？",
+    "expected_files": [
+      "06_observability_sla_oncall.md"
+    ],
+    "expected_keywords": [
+      "5 分钟",
+      "30 分钟",
+      "15 分钟",
+      "2 小时"
+    ],
+    "reference_answer": "P0：MTTA <= 5 分钟，MTTR <= 30 分钟；P1：MTTA <= 15 分钟，MTTR <= 2 小时。"
+  },
+  {
+    "id": "Q030",
+    "category": "table_and_code",
+    "unanswerable": false,
+    "question": "RAG 应用上线准入门槛表中，Recall@5、Faithfulness、拒答率和 50 并发 P95 延迟要求分别是多少？",
+    "expected_files": [
+      "07_rag_engineering_evaluation.md"
+    ],
+    "expected_keywords": [
+      "88%",
+      "0.85",
+      "90%",
+      "150 ms"
+    ],
+    "reference_answer": "Recall@5 >= 88%、MRR@5 >= 0.78、Faithfulness >= 0.85、拒答率 >= 90%、50 并发开启 Redis 缓存 P95 延迟 <= 150ms。"
+  },
+  {
+    "id": "Q031",
+    "category": "table_and_code",
+    "unanswerable": false,
+    "question": "订单状态机中，PAYING 和 SHIPPED 状态各自允许流转到哪些目标状态？",
+    "expected_files": [
+      "08_order_payment_reconciliation.md"
+    ],
+    "expected_keywords": [
+      "PAYING",
+      "PAID",
+      "SHIPPED",
+      "COMPLETED",
+      "REFUNDING"
+    ],
+    "reference_answer": "PAYING 允许流转至 PAID 或 CLOSED；SHIPPED 允许流转至 COMPLETED 或 REFUNDING（确认收货或 7 天自动完成）。"
+  },
+  {
+    "id": "Q032",
+    "category": "table_and_code",
+    "unanswerable": false,
+    "question": "T+1 对账调度在凌晨几点执行，多少金额以上的差异必须人工双签审批？",
+    "expected_files": [
+      "08_order_payment_reconciliation.md"
+    ],
+    "expected_keywords": [
+      "02:30",
+      "5000"
+    ],
+    "reference_answer": "每日凌晨 02:30 执行；单笔或当日累计差异 >= 5000 元须冻结自动补偿，经交易研发负责人与财务主管双签审批。"
+  },
+  {
+    "id": "Q033",
+    "category": "table_and_code",
+    "unanswerable": false,
+    "question": "双 Token 鉴权中 Access Token 和 Refresh Token 的有效期和存储位置分别是什么？",
+    "expected_files": [
+      "09_frontend_auth_security.md"
+    ],
+    "expected_keywords": [
+      "15 分钟",
+      "7 天",
+      "HttpOnly"
+    ],
+    "reference_answer": "Access Token 有效期 15 分钟，仅存前端内存变量；Refresh Token 有效期 7 天，存 HttpOnly; Secure; SameSite=Lax Cookie 并每次刷新单次轮换。"
+  },
+  {
+    "id": "Q034",
+    "category": "table_and_code",
+    "unanswerable": false,
+    "question": "NebulaCloud 生产环境常规发版窗口在周几几点，什么时候禁止常规发版？",
+    "expected_files": [
+      "11_release_approval_policy.pdf"
+    ],
+    "expected_keywords": [
+      "周二",
+      "14:00",
+      "16:00"
+    ],
+    "reference_answer": "常规发版窗口为每周二、周四 14:00-18:00；周五 16:00 后、法定节假日前 1 个工作日全天及 618/双十一大促前后 3 天禁止常规发版。"
+  },
+  {
+    "id": "Q035",
+    "category": "table_and_code",
+    "unanswerable": false,
+    "question": "生产发版审批需要哪三级签字，涉及 L0 核心交易还需要谁会签？",
+    "expected_files": [
+      "11_release_approval_policy.pdf"
+    ],
+    "expected_keywords": [
+      "Owner",
+      "QA",
+      "SRE"
+    ],
+    "reference_answer": "三级审批为：1.模块 Owner（代码评审） 2.QA 测试负责人 3.业务负责人/Tech Lead；涉及 L0 核心交易需额外会签 SRE 负责人。"
+  },
+  {
+    "id": "Q036",
+    "category": "table_and_code",
+    "unanswerable": false,
+    "question": "生产灰度发布的三阶段流量比例和观察时长分别是多少？",
+    "expected_files": [
+      "11_release_approval_policy.pdf"
+    ],
+    "expected_keywords": [
+      "5%",
+      "25%",
+      "100%",
+      "15"
+    ],
+    "reference_answer": "三阶段为 5%（观察>=15分钟）-> 25%（观察>=15分钟）-> 100% 全量（继续留守观测 30 分钟）。"
+  },
+  {
+    "id": "Q037",
+    "category": "table_and_code",
+    "unanswerable": false,
+    "question": "触发生产一键回滚的 5xx 错误率红线、P99 延迟红线和执行时效分别是多少？",
+    "expected_files": [
+      "11_release_approval_policy.pdf"
+    ],
+    "expected_keywords": [
+      "0.5%",
+      "30%",
+      "3 分钟"
+    ],
+    "reference_answer": "核心接口 5xx 错误率 > 0.5%（持续 2 分钟）或 P99 上升 > 30% 等红线触发时，必须在 3 分钟内执行一键回滚。"
+  },
+  {
+    "id": "Q038",
+    "category": "table_and_code",
+    "unanswerable": false,
+    "question": "数据安全白皮书将平台数据分为哪四个等级，API Key 和手机号分别属于哪一级？",
+    "expected_files": [
+      "12_data_security_classification.pdf"
+    ],
+    "expected_keywords": [
+      "L3",
+      "L4",
+      "KMS"
+    ],
+    "reference_answer": "分为 L1 公开、L2 内部、L3 敏感、L4 机密四级；手机号属于 L3 敏感（AES-256 加密+脱敏），API Key 属于 L4 机密（托管于 KMS）。"
+  },
+  {
+    "id": "Q039",
+    "category": "table_and_code",
+    "unanswerable": false,
+    "question": "L3 敏感字段中手机号、身份证号和邮箱的标准脱敏规则是什么？",
+    "expected_files": [
+      "12_data_security_classification.pdf"
+    ],
+    "expected_keywords": [
+      "138****5678",
+      "前 6 位",
+      "***"
+    ],
+    "reference_answer": "手机号保留前 3 后 4（138****5678）；身份证保留前 6 后 4 中间 8 位脱敏；邮箱仅保留 @ 前首尾字符中间替换为 ***。"
+  },
+  {
+    "id": "Q040",
+    "category": "table_and_code",
+    "unanswerable": false,
+    "question": "单次批量导出多少条 L3 敏感数据需要安全委员会审批，导出文件几天后自动销毁？",
+    "expected_files": [
+      "12_data_security_classification.pdf"
+    ],
+    "expected_keywords": [
+      "1000",
+      "50000",
+      "7 天"
+    ],
+    "reference_answer": "超过 1000 条需部门总监 + 信息安全委员会联合审批（单次上限 50000 条），文件嵌入隐形水印并在 7 天后自动销毁。"
+  },
+  {
+    "id": "Q041",
+    "category": "semantic_paraphrase",
+    "unanswerable": false,
+    "question": "如果下游服务刚从熔断恢复，网关怎么试探它是否真的修好了？",
+    "expected_files": [
+      "01_api_gateway_rate_limit.md"
+    ],
+    "expected_keywords": [
+      "Half-Open",
+      "5"
+    ],
+    "reference_answer": "30 秒熔断窗口结束后进入 Half-Open 半开状态，放行 5 个探测请求，全部成功（100%）才恢复 Closed，否则重新熔断 30 秒。"
+  },
+  {
+    "id": "Q042",
+    "category": "semantic_paraphrase",
+    "unanswerable": false,
+    "question": "下单这种写接口能在网关开启失败自动重试吗？为什么？",
+    "expected_files": [
+      "01_api_gateway_rate_limit.md"
+    ],
+    "expected_keywords": [
+      "非幂等",
+      "retry_on"
+    ],
+    "reference_answer": "严禁对非幂等写接口（如 POST /api/v1/orders）开启网关自动重试，以免造成重复下单。"
+  },
+  {
+    "id": "Q043",
+    "category": "semantic_paraphrase",
+    "unanswerable": false,
+    "question": "线上给已有大表建 pgvector 向量索引时，怎么防止锁表影响线上写业务并且加速构图？",
+    "expected_files": [
+      "02_postgresql_pgvector_tuning.md"
+    ],
+    "expected_keywords": [
+      "CONCURRENTLY",
+      "maintenance_work_mem"
+    ],
+    "reference_answer": "使用 CREATE INDEX CONCURRENTLY 避免阻塞线上写入，并在会话临时调大 maintenance_work_mem 与 max_parallel_maintenance_workers 防止索引溢出磁盘。"
+  },
+  {
+    "id": "Q044",
+    "category": "semantic_paraphrase",
+    "unanswerable": false,
+    "question": "为什么 BGE 向量入库前要做 L2 归一化，建索引该选哪个操作符类？",
+    "expected_files": [
+      "02_postgresql_pgvector_tuning.md"
+    ],
+    "expected_keywords": [
+      "L2",
+      "vector_cosine_ops"
+    ],
+    "reference_answer": "向量列入库前需 L2 归一化，索引操作符类统一选用 vector_cosine_ops（对应 <=> 余弦距离算子）。"
+  },
+  {
+    "id": "Q045",
+    "category": "semantic_paraphrase",
+    "unanswerable": false,
+    "question": "微服务能不能直接高并发连 PostgreSQL 主库？规范要求用什么连接池模式？",
+    "expected_files": [
+      "02_postgresql_pgvector_tuning.md"
+    ],
+    "expected_keywords": [
+      "PgBouncer",
+      "transaction"
+    ],
+    "reference_answer": "严禁直连主库高并发建短连接，必须经过 PgBouncer（默认 pool_mode = transaction），常规连接池大小 default_pool_size 为 40。"
+  },
+  {
+    "id": "Q046",
+    "category": "semantic_paraphrase",
+    "unanswerable": false,
+    "question": "面对 5000 QPS 以上的首页热点活动配置，怎么防止缓存过期瞬间把数据库打崩？",
+    "expected_files": [
+      "03_redis_cache_architecture.md"
+    ],
+    "expected_keywords": [
+      "逻辑过期",
+      "异步续约"
+    ],
+    "reference_answer": "采用物理永不过期 + Value 内嵌 logical_expire_at 逻辑过期策略，读到逻辑过期先返回旧数据保证零毛刺，同时单协程抢锁异步刷新。"
+  },
+  {
+    "id": "Q047",
+    "category": "semantic_paraphrase",
+    "unanswerable": false,
+    "question": "如果本地 Redis 服务突然挂了或者连接超时，RAG 检索系统应该怎么兜底不断服？",
+    "expected_files": [
+      "03_redis_cache_architecture.md"
+    ],
+    "expected_keywords": [
+      "4096",
+      "LRU"
+    ],
+    "reference_answer": "当 Redis 超时（>1.5s）或连接异常时自动熔断降级至应用进程内上限 4096 条的有界本地 LRU 缓存，保证核心检索问答不宕机。"
+  },
+  {
+    "id": "Q048",
+    "category": "semantic_paraphrase",
+    "unanswerable": false,
+    "question": "批量预热大量缓存 Key 时，如何防止它们在同一时刻集中失效引起雪崩？",
+    "expected_files": [
+      "03_redis_cache_architecture.md"
+    ],
+    "expected_keywords": [
+      "15%",
+      "随机"
+    ],
+    "reference_answer": "为所有批量预热或同批写入的 TTL 叠加 ±15% 的随机抖动偏移量，彻底打散过期尖峰。"
+  },
+  {
+    "id": "Q049",
+    "category": "semantic_paraphrase",
+    "unanswerable": false,
+    "question": "为什么存活探针 /healthz 不能把外部大模型 API 的连通性作为健康检查条件？",
+    "expected_files": [
+      "04_fastapi_sse_engineering.md"
+    ],
+    "expected_keywords": [
+      "healthz",
+      "级联重启"
+    ],
+    "reference_answer": "第三方大模型 API 短暂抖动会导致 Kubernetes 误判己方健康 Pod 失败并全部级联重启；/healthz 仅应检查自身进程与事件循环存活。"
+  },
+  {
+    "id": "Q050",
+    "category": "semantic_paraphrase",
+    "unanswerable": false,
+    "question": "为什么 AI 流式对话接口优先选用 SSE 而不是 WebSocket？",
+    "expected_files": [
+      "04_fastapi_sse_engineering.md"
+    ],
+    "expected_keywords": [
+      "SSE",
+      "HTTP"
+    ],
+    "reference_answer": "SSE 天然复用 HTTP/1.1 与 HTTP/2、无额外握手状态、更易经网关与负载均衡透传，适合服务端单向增量推送对话与入库进度。"
+  },
+  {
+    "id": "Q051",
+    "category": "semantic_paraphrase",
+    "unanswerable": false,
+    "question": "当 K8s 里的容器一直处于 Pending 状态调度不上去时，应该重点查哪几类原因？",
+    "expected_files": [
+      "05_kubernetes_troubleshooting_runbook.md"
+    ],
+    "expected_keywords": [
+      "Pending",
+      "Insufficient"
+    ],
+    "reference_answer": "通过 kubectl describe pod 底部 Events 检查资源不足（Insufficient cpu/memory）、节点亲和性不匹配或 PVC 存储卷未绑定。"
+  },
+  {
+    "id": "Q052",
+    "category": "semantic_paraphrase",
+    "unanswerable": false,
+    "question": "容器反复崩溃重启时，怎么查看它上一次挂掉前的崩溃堆栈日志？",
+    "expected_files": [
+      "05_kubernetes_troubleshooting_runbook.md"
+    ],
+    "expected_keywords": [
+      "--previous",
+      "kubectl logs"
+    ],
+    "reference_answer": "执行 kubectl logs <pod-name> -n nebula-prod --previous --tail=200 查看上一次崩溃容器的完整日志。"
+  },
+  {
+    "id": "Q053",
+    "category": "semantic_paraphrase",
+    "unanswerable": false,
+    "question": "线上爆发 P0 故障时，值班同学应该先查代码根因还是先恢复业务？超过多久没止血要升级谁？",
+    "expected_files": [
+      "06_observability_sla_oncall.md"
+    ],
+    "expected_keywords": [
+      "先止血",
+      "15 分钟",
+      "研发总监"
+    ],
+    "reference_answer": "遵循「先止血、后根因」黄金法则，优先回滚/降级/限流止血；P0 5 分钟未认领升级备值班，15 分钟未止血升级研发总监。"
+  },
+  {
+    "id": "Q054",
+    "category": "semantic_paraphrase",
+    "unanswerable": false,
+    "question": "底层数据库挂了导致几十个上层微服务同时狂报警，Alertmanager 用什么机制压制次生告警？",
+    "expected_files": [
+      "06_observability_sla_oncall.md"
+    ],
+    "expected_keywords": [
+      "抑制",
+      "Inhibition"
+    ],
+    "reference_answer": "通过依赖抑制（Inhibition）规则，在宿主机宕机或数据库连接池 P0 告警触发时自动抑制依赖该库的上层微服务 P1/P2 次生告警，并配合 30s 指纹聚合与 10 分钟静默间隔。"
+  },
+  {
+    "id": "Q055",
+    "category": "semantic_paraphrase",
+    "unanswerable": false,
+    "question": "碰到特别长的 Markdown 表格超出分块长度限制时，结构感知分块器怎么切才不会丢失列含义？",
+    "expected_files": [
+      "07_rag_engineering_evaluation.md"
+    ],
+    "expected_keywords": [
+      "行边界",
+      "表头"
+    ],
+    "reference_answer": "仅当表格超过 2.0 倍 chunk_max_chars 时按行边界拆分，且每个子表格分块自动重附表头行与分隔符行。"
+  },
+  {
+    "id": "Q056",
+    "category": "semantic_paraphrase",
+    "unanswerable": false,
+    "question": "为什么 RRF 融合算法能把向量相似度和 BM25 分数合并在一起排序？平滑常数默认取多少？",
+    "expected_files": [
+      "07_rag_engineering_evaluation.md"
+    ],
+    "expected_keywords": [
+      "RRF",
+      "60",
+      "量纲"
+    ],
+    "reference_answer": "RRF 基于排名倒数 1/(k+rank) 融合（默认 k=60），消除了余弦相似度与 BM25 分值量纲差异，避免单一通道垄断。"
+  },
+  {
+    "id": "Q057",
+    "category": "semantic_paraphrase",
+    "unanswerable": false,
+    "question": "如果微信支付回调因为网络抖动同一秒发了两次成功通知，订单系统怎么防止重复扣库存和记账？",
+    "expected_files": [
+      "08_order_payment_reconciliation.md"
+    ],
+    "expected_keywords": [
+      "FOR UPDATE",
+      "ON CONFLICT"
+    ],
+    "reference_answer": "使用 Redis 短期防重锁 + 数据库唯一索引 uk_order_pay_req（ON CONFLICT DO NOTHING）+ SELECT FOR UPDATE 锁订单校验状态已为 PAID 时直接幂等返回 200。"
+  },
+  {
+    "id": "Q058",
+    "category": "semantic_paraphrase",
+    "unanswerable": false,
+    "question": "如果有人拿已经刷新作废的旧 Refresh Token 再次请求换新令牌，服务端会如何处置？",
+    "expected_files": [
+      "09_frontend_auth_security.md"
+    ],
+    "expected_keywords": [
+      "重放",
+      "吊销"
+    ],
+    "reference_answer": "判定疑似令牌遭盗用重放，立即吊销该用户同一会话家族下的全部令牌，强制重新登录并推送安全告警。"
+  },
+  {
+    "id": "Q059",
+    "category": "semantic_paraphrase",
+    "unanswerable": false,
+    "question": "AI 回答里如果混入了恶意的 javascript:alert(1) 链接，前端 Markdown 渲染器该怎么防御？",
+    "expected_files": [
+      "09_frontend_auth_security.md"
+    ],
+    "expected_keywords": [
+      "javascript:",
+      "白名单"
+    ],
+    "reference_answer": "采用 React AST 渲染避免原生 HTML 拼接，链接协议仅放行 https/http/mailto 白名单，javascript: 等伪协议降级为纯文本。"
+  },
+  {
+    "id": "Q060",
+    "category": "semantic_paraphrase",
+    "unanswerable": false,
+    "question": "遇到紧急 P0 线上故障又正好赶上周末封网，发版制度允许破例修复吗？",
+    "expected_files": [
+      "11_release_approval_policy.pdf"
+    ],
+    "expected_keywords": [
+      "24 小时",
+      "热修"
+    ],
+    "reference_answer": "允许，P0 级线上故障或高危安全漏洞可走紧急热修绿色通道，先止血发布，24 小时内补齐变更审批单与复盘记录。"
+  },
+  {
+    "id": "Q061",
+    "category": "semantic_paraphrase",
+    "unanswerable": false,
+    "question": "校招新入职的实习生能不能直接申请生产数据库查询权限？前几次上线有什么要求？",
+    "expected_files": [
+      "11_release_approval_policy.pdf"
+    ],
+    "expected_keywords": [
+      "Mentor",
+      "前 3 次"
+    ],
+    "reference_answer": "生产只读权限需先通过数据安全白皮书考试后申请（严禁申请写权限）；新人前 3 次生产发版必须由指定导师 Mentor 全程结对陪同。"
+  },
+  {
+    "id": "Q062",
+    "category": "semantic_paraphrase",
+    "unanswerable": false,
+    "question": "不小心把 .env 里的真实大模型 API Key 推到私有 Git 仓库了，多长时间内必须处理？",
+    "expected_files": [
+      "11_release_approval_policy.pdf"
+    ],
+    "expected_keywords": [
+      "30 分钟",
+      "轮换"
+    ],
+    "reference_answer": "严禁提交任何密钥至任何仓库（含私有库）；违规提交必须在 30 分钟内完成密钥轮换并上报信息安全组。"
+  },
+  {
+    "id": "Q063",
+    "category": "semantic_paraphrase",
+    "unanswerable": false,
+    "question": "能不能把生产数据库备份直接导一份到测试环境拿来联调？应该怎么造测试数据？",
+    "expected_files": [
+      "12_data_security_classification.pdf"
+    ],
+    "expected_keywords": [
+      "严禁",
+      "脱敏流水线"
+    ],
+    "reference_answer": "严禁将生产数据库备份直接还原到开发/测试环境；必须使用仿真脚本生成合成数据，或经安全平台自动脱敏流水线清洗后同步。"
+  },
+  {
+    "id": "Q064",
+    "category": "semantic_paraphrase",
+    "unanswerable": false,
+    "question": "把包含用户手机号或身份证号的文档上传到 RAG 知识库或发给大模型前，有什么安全红线？",
+    "expected_files": [
+      "12_data_security_classification.pdf"
+    ],
+    "expected_keywords": [
+      "Prompt",
+      "扫描"
+    ],
+    "reference_answer": "严禁未脱敏直接将 L3/L4 原始数据拼入外部大模型 Prompt；RAG 入库前需经正则与 NER 敏感实体扫描，自动拦截明文 API Key 与身份证号。"
+  },
+  {
+    "id": "Q065",
+    "category": "semantic_paraphrase",
+    "unanswerable": false,
+    "question": "后端服务打日志时必须包含哪 6 个结构化 JSON 字段？",
+    "expected_files": [
+      "06_observability_sla_oncall.md"
+    ],
+    "expected_keywords": [
+      "timestamp",
+      "trace_id",
+      "latency_ms",
+      "event"
+    ],
+    "reference_answer": "必须包含 timestamp、level、service、trace_id/span_id、latency_ms 与 event。"
+  },
+  {
+    "id": "Q066",
+    "category": "multi_hop",
+    "unanswerable": false,
+    "question": "对比 Redis 缓存击穿治理方案与 PostgreSQL 连接池耗尽故障复盘（INC-2026-0318）中的应急止血措施。",
+    "expected_files": [
+      "03_redis_cache_architecture.md",
+      "10_incident_postmortems_2026.md"
+    ],
+    "expected_keywords": [
+      "SET",
+      "pg_terminate_backend"
+    ],
+    "reference_answer": "Redis 防击穿靠分布式互斥锁 SET NX PX 3000 与逻辑过期异步续约；INC-2026-0318 止血靠 pg_terminate_backend 杀超 30s 慢查、网关降级非核心接口及 PgBouncer 扩容至 80 + 只读副本分流。"
+  },
+  {
+    "id": "Q067",
+    "category": "multi_hop",
+    "unanswerable": false,
+    "question": "结合 FastAPI 异步规范和 2026 年故障复盘，说明为什么在 async def 里写同步阻塞代码会导致 K8s 出现 Exit Code 143？",
+    "expected_files": [
+      "04_fastapi_sse_engineering.md",
+      "10_incident_postmortems_2026.md"
+    ],
+    "expected_keywords": [
+      "to_thread",
+      "143"
+    ],
+    "reference_answer": "同步调用（如 requests.post）卡死单线程 asyncio 事件循环，导致 /healthz 探针连续超时，K8s 发送 SIGTERM（143）重启容器；规范要求卸载到 asyncio.to_thread 或有界线程池。"
+  },
+  {
+    "id": "Q068",
+    "category": "multi_hop",
+    "unanswerable": false,
+    "question": "结合 PG 调优手册与 INC-2026-0318 复盘，PostgreSQL 服务端 max_connections、PgBouncer 默认池大小和应急扩容上限分别是多少？",
+    "expected_files": [
+      "02_postgresql_pgvector_tuning.md",
+      "10_incident_postmortems_2026.md"
+    ],
+    "expected_keywords": [
+      "300",
+      "40",
+      "80"
+    ],
+    "reference_answer": "PostgreSQL max_connections 为 300，PgBouncer default_pool_size 默认 40，应急扩容上限 80（INC-2026-0318 现场即从 40 临时扩至 80）。"
+  },
+  {
+    "id": "Q069",
+    "category": "multi_hop",
+    "unanswerable": false,
+    "question": "当网关在交易高峰报 ERR_GW_5040 并且定位到是 P0 级别事故时，值班响应 SLA 和发版回滚红线分别要求几分钟内动作？",
+    "expected_files": [
+      "01_api_gateway_rate_limit.md",
+      "06_observability_sla_oncall.md",
+      "11_release_approval_policy.pdf"
+    ],
+    "expected_keywords": [
+      "5 分钟",
+      "3 分钟"
+    ],
+    "reference_answer": "P0 首次响应 MTTA <= 5 分钟、MTTR <= 30 分钟；若是发版引起的红线异常，须在 3 分钟内执行一键回滚。"
+  },
+  {
+    "id": "Q070",
+    "category": "multi_hop",
+    "unanswerable": false,
+    "question": "结合前端安全规范与数据安全白皮书，对于 L3/L4 级别的敏感机密数据（如手机号和 API Key），前端日志和后端密钥存储各有什么强制要求？",
+    "expected_files": [
+      "09_frontend_auth_security.md",
+      "12_data_security_classification.pdf"
+    ],
+    "expected_keywords": [
+      "console.log",
+      "KMS"
+    ],
+    "reference_answer": "前端严禁在 console.log、埋点或 URL 参数打印 L3/L4 敏感信息；后端 L4 机密（如 API Key）须托管 KMS，L3 敏感数据落盘 AES-256 加密且展示脱敏。"
+  },
+  {
+    "id": "Q071",
+    "category": "multi_hop",
+    "unanswerable": false,
+    "question": "在 DocMind 的 Redis 缓存设计中，Embedding 缓存和检索结果缓存的 TTL 分别是多久，且 RAG 规范对开启缓存后的 50 并发 P95 延迟门槛是多少？",
+    "expected_files": [
+      "03_redis_cache_architecture.md",
+      "07_rag_engineering_evaluation.md"
+    ],
+    "expected_keywords": [
+      "86400s",
+      "1800s",
+      "150 ms"
+    ],
+    "reference_answer": "Embedding 缓存 TTL 86400s（24 小时），检索结果缓存 TTL 1800s（30 分钟，绑定 cache_version）；RAG 准入门槛要求开启缓存 50 并发 P95 <= 150ms。"
+  },
+  {
+    "id": "Q072",
+    "category": "multi_hop",
+    "unanswerable": false,
+    "question": "结合 K8s 排障手册与发版审批规范，灰度发布期间如果 Pod 出现 Exit Code 137 应该如何处理？",
+    "expected_files": [
+      "05_kubernetes_troubleshooting_runbook.md",
+      "11_release_approval_policy.pdf"
+    ],
+    "expected_keywords": [
+      "OOMKilled",
+      "3 分钟"
+    ],
+    "reference_answer": "Exit Code 137 为 OOMKilled，触发发版自动回滚红线，必须在 3 分钟内一键回滚，随后检查内存泄漏、调大 limits.memory 并将批量向量化 batch_size 限在 16 以内。"
+  },
+  {
+    "id": "Q073",
+    "category": "multi_hop",
+    "unanswerable": false,
+    "question": "订单支付模块使用 Redis 做防重锁时，应该部署在哪类 Redis 集群上，以及释放锁要用什么方式？",
+    "expected_files": [
+      "03_redis_cache_architecture.md",
+      "08_order_payment_reconciliation.md"
+    ],
+    "expected_keywords": [
+      "noeviction",
+      "Lua"
+    ],
+    "reference_answer": "应部署在物理隔离的「锁与会话集群」（noeviction/volatile-lru + AOF everysec），释放锁必须通过校验 owner token 的原子 Lua 脚本执行。"
+  },
+  {
+    "id": "Q074",
+    "category": "multi_hop",
+    "unanswerable": false,
+    "question": "对比 INC-2026-0604 缓存击穿复盘与 Redis 规范，该故障漏掉了哪两项核心防击穿和防雪崩配置？",
+    "expected_files": [
+      "03_redis_cache_architecture.md",
+      "10_incident_postmortems_2026.md"
+    ],
+    "expected_keywords": [
+      "15%",
+      "逻辑过期"
+    ],
+    "reference_answer": "漏掉了分布式互斥锁（SET NX PX 3000）/逻辑过期异步续约，以及 ±15% 的随机 TTL 抖动。"
+  },
+  {
+    "id": "Q075",
+    "category": "multi_hop",
+    "unanswerable": false,
+    "question": "结合网关规范和链路追踪手册，HTTP 入口缺失 traceparent 时网关会怎么做？",
+    "expected_files": [
+      "01_api_gateway_rate_limit.md",
+      "06_observability_sla_oncall.md"
+    ],
+    "expected_keywords": [
+      "inject_traceparent",
+      "X-Trace-Id"
+    ],
+    "reference_answer": "网关路由开启 inject_traceparent: true，入口缺失 traceparent 时自动生成 W3C 格式 trace_id 透传下游，并注入响应头 X-Trace-Id。"
+  },
+  {
+    "id": "Q076",
+    "category": "multi_hop",
+    "unanswerable": false,
+    "question": "一个 L0 核心交易服务（如支付下单）上生产发版，审批签字链和网关限流/超时基线分别有什么要求？",
+    "expected_files": [
+      "01_api_gateway_rate_limit.md",
+      "11_release_approval_policy.pdf"
+    ],
+    "expected_keywords": [
+      "SRE",
+      "800"
+    ],
+    "reference_answer": "发版除模块 Owner、QA、Tech Lead 三级审批外，L0 核心交易需额外会签 SRE 负责人；网关默认限流 800 QPS、burst 1600、上游读超时 3000ms 且严禁非幂等写接口自动重试。"
+  },
+  {
+    "id": "Q077",
+    "category": "multi_hop",
+    "unanswerable": false,
+    "question": "在搭建 RAG 知识库服务时，pgvector 索引构建参数与 RAG 规范里的检索召回链路是如何配合的？",
+    "expected_files": [
+      "02_postgresql_pgvector_tuning.md",
+      "07_rag_engineering_evaluation.md"
+    ],
+    "expected_keywords": [
+      "HNSW",
+      "RRF",
+      "bge-reranker-base"
+    ],
+    "reference_answer": "pgvector 用 L2 归一化 512 维 bge-small-zh-v1.5 建 HNSW 索引（m=16, ef_construction=64, iterative_scan）召回 Top-20，与 BM25 Top-20 做 RRF(k=60) 融合后交由 bge-reranker-base 精排取 Top-5。"
+  },
+  {
+    "id": "Q078",
+    "category": "multi_hop",
+    "unanswerable": false,
+    "question": "前端消费 FastAPI SSE 流式回答时，前后端各自要做什么防止代理缓冲和连接泄露？",
+    "expected_files": [
+      "04_fastapi_sse_engineering.md",
+      "09_frontend_auth_security.md"
+    ],
+    "expected_keywords": [
+      "X-Accel-Buffering",
+      "AbortController"
+    ],
+    "reference_answer": "后端设置 Cache-Control: no-cache 与 X-Accel-Buffering: no（Nginx 开 proxy_buffering off）；前端绑定 AbortController 在组件卸载或切换对话时立即 abort() 防止连接与内存泄露。"
+  },
+  {
+    "id": "Q079",
+    "category": "multi_hop",
+    "unanswerable": false,
+    "question": "如果新人不小心把生产 API Key 提交到了 Git 仓库，依据发版规范和数据安全白皮书，该密钥属于什么安全等级、需要在多久内完成轮换？",
+    "expected_files": [
+      "11_release_approval_policy.pdf",
+      "12_data_security_classification.pdf"
+    ],
+    "expected_keywords": [
+      "L4",
+      "30 分钟"
+    ],
+    "reference_answer": "LLM API Key 属于 L4 机密数据（须托管 KMS）；违规提交至任何仓库必须在 30 分钟内完成密钥轮换并上报信息安全组。"
+  },
+  {
+    "id": "Q080",
+    "category": "multi_hop",
+    "unanswerable": false,
+    "question": "FastAPI 服务在 K8s 上做滚动发布时，就绪探针和 preStop 钩子怎么配合才能保证 0 条 502？",
+    "expected_files": [
+      "04_fastapi_sse_engineering.md",
+      "05_kubernetes_troubleshooting_runbook.md"
+    ],
+    "expected_keywords": [
+      "readyz",
+      "sleep 5"
+    ],
+    "reference_answer": "配置就绪探针确认连接池与模型加载完成后再接入流量，同时设置 preStop: sleep 5 和 terminationGracePeriodSeconds: 45 让 kube-proxy 先摘除 Endpoint 再排空在途长连接。"
+  },
+  {
+    "id": "Q081",
+    "category": "multi_hop",
+    "unanswerable": false,
+    "question": "对账发现一笔 8000 元的 SHORT_CHANNEL 渠道短款，按对账指南和 SLA 手册该如何定级、响应和审批？",
+    "expected_files": [
+      "06_observability_sla_oncall.md",
+      "08_order_payment_reconciliation.md"
+    ],
+    "expected_keywords": [
+      "P1",
+      "15 分钟",
+      "5000"
+    ],
+    "reference_answer": "SHORT_CHANNEL 立即冻结发货与提现并派发 P1 资损排查单（MTTA<=15分钟，MTTR<=2小时），且金额 >=5000 元必须经交易研发负责人与财务主管双签审批后才能人工调账。"
+  },
+  {
+    "id": "Q082",
+    "category": "multi_hop",
+    "unanswerable": false,
+    "question": "DocMind 后端同时配置了 PostgreSQL 连接池和 Uvicorn Worker，两者在 FastAPI 规范和 PG 调优手册中各有什么容量约束？",
+    "expected_files": [
+      "02_postgresql_pgvector_tuning.md",
+      "04_fastapi_sse_engineering.md"
+    ],
+    "expected_keywords": [
+      "max_size = 20",
+      "300"
+    ],
+    "reference_answer": "含本地模型服务建议 1-2 个 Worker、单容器 PG 连接池 max_size=20，且 PostgreSQL 服务端 max_connections 固定为 300（含 15 个超级用户保留槽位）。"
+  },
+  {
+    "id": "Q083",
+    "category": "multi_hop",
+    "unanswerable": false,
+    "question": "网关 L2 离线报表导出接口如果被用户用来批量导出 2000 条含手机号的订单明细，需要满足哪两项网关和安全管控要求？",
+    "expected_files": [
+      "01_api_gateway_rate_limit.md",
+      "12_data_security_classification.pdf"
+    ],
+    "expected_keywords": [
+      "60 QPS",
+      "1000"
+    ],
+    "reference_answer": "网关侧 L2 接口受 60 QPS / burst 120 / 8000ms 超时限制；数据安全侧导出 >1000 条 L3 敏感数据必须经部门总监+信息安全委员会联合审批，文件加隐形水印且 7 天后自动销毁。"
+  },
+  {
+    "id": "Q084",
+    "category": "multi_hop",
+    "unanswerable": false,
+    "question": "前端工作台做高危操作（如删除知识库）时，前后端鉴权和缓存版本管理分别要执行什么机制？",
+    "expected_files": [
+      "03_redis_cache_architecture.md",
+      "09_frontend_auth_security.md"
+    ],
+    "expected_keywords": [
+      "X-CSRF-Token",
+      "cache_version"
+    ],
+    "reference_answer": "高危管理动作需校验 Origin/Referer 与 X-CSRF-Token；文档/知识库变更时数据库递增 cache_version 使旧版本 Redis 缓存逻辑失效，禁止执行 KEYS *。"
+  },
+  {
+    "id": "Q085",
+    "category": "multi_hop",
+    "unanswerable": false,
+    "question": "部署含本地 Embedding/Rerank 模型的 RAG 服务时，FastAPI 建议开几个 Worker，以及 RAG 上线准入门槛对 Faithfulness 和拒答率的要求分别是多少？",
+    "expected_files": [
+      "04_fastapi_sse_engineering.md",
+      "07_rag_engineering_evaluation.md"
+    ],
+    "expected_keywords": [
+      "1",
+      "0.85",
+      "90%"
+    ],
+    "reference_answer": "FastAPI 规范建议含本地模型服务开 1 或 2 个 Uvicorn Worker（每进程常驻约 1.2GB 内存）；RAG 上线准入门槛要求 Faithfulness >= 0.85、不可回答拒答率 >= 90%。"
+  },
+  {
+    "id": "Q086",
+    "category": "unanswerable",
+    "unanswerable": true,
+    "question": "量子计算中的拓扑量子比特和表面码纠错原理是什么？",
+    "expected_files": [],
+    "expected_keywords": [],
+    "reference_answer": "知识库未收录量子计算相关内容，应拒答。"
+  },
+  {
+    "id": "Q087",
+    "category": "unanswerable",
+    "unanswerable": true,
+    "question": "星云平台 2026 年第四季度的营业收入、毛利率和净利润分别是多少亿元？",
+    "expected_files": [],
+    "expected_keywords": [],
+    "reference_answer": "知识库未收录公司财务营收数据，应拒答。"
+  },
+  {
+    "id": "Q088",
+    "category": "unanswerable",
+    "unanswerable": true,
+    "question": "星云平台北京总部园区员工食堂早餐和夜宵的开放时间与餐补标准是多少？",
+    "expected_files": [],
+    "expected_keywords": [],
+    "reference_answer": "知识库未收录行政食堂与餐补制度，应拒答。"
+  },
+  {
+    "id": "Q089",
+    "category": "unanswerable",
+    "unanswerable": true,
+    "question": "星云平台正式员工的带薪年假天数是如何按司龄阶梯计算的？",
+    "expected_files": [],
+    "expected_keywords": [],
+    "reference_answer": "知识库未收录 HR 年假政策，应拒答。"
+  },
+  {
+    "id": "Q090",
+    "category": "unanswerable",
+    "unanswerable": true,
+    "question": "如何在 iOS SwiftUI 客户端集成 Apple Pay 商户证书与 PassKit 回调？",
+    "expected_files": [],
+    "expected_keywords": [],
+    "reference_answer": "知识库未收录 iOS SwiftUI / Apple Pay 开发指南，应拒答。"
+  },
+  {
+    "id": "Q091",
+    "category": "unanswerable",
+    "unanswerable": true,
+    "question": "明天哈尔滨和北京的天气预报以及 PM2.5 空气质量指数是多少？",
+    "expected_files": [],
+    "expected_keywords": [],
+    "reference_answer": "知识库不含实时天气信息，应拒答。"
+  },
+  {
+    "id": "Q092",
+    "category": "unanswerable",
+    "unanswerable": true,
+    "question": "Apache Flink 2.0 中 Checkpoint Barrier 对齐与非对齐模式的性能差异是什么？",
+    "expected_files": [],
+    "expected_keywords": [],
+    "reference_answer": "知识库未收录 Apache Flink 文档，应拒答。"
+  },
+  {
+    "id": "Q093",
+    "category": "unanswerable",
+    "unanswerable": true,
+    "question": "星云平台首席执行官（CEO）的个人履历和创业背景是什么？",
+    "expected_files": [],
+    "expected_keywords": [],
+    "reference_answer": "知识库未收录高管履历信息，应拒答。"
+  },
+  {
+    "id": "Q094",
+    "category": "unanswerable",
+    "unanswerable": true,
+    "question": "自动驾驶激光雷达点云 BEVFormer 模型的时空注意力机制公式是什么？",
+    "expected_files": [],
+    "expected_keywords": [],
+    "reference_answer": "知识库未收录自动驾驶感知论文，应拒答。"
+  },
+  {
+    "id": "Q095",
+    "category": "unanswerable",
+    "unanswerable": true,
+    "question": "员工差旅报销规范里，一线城市酒店住宿费和高铁座次的报销上限各是多少元？",
+    "expected_files": [],
+    "expected_keywords": [],
+    "reference_answer": "知识库未收录差旅报销标准，应拒答。"
+  },
+  {
+    "id": "Q096",
+    "category": "unanswerable",
+    "unanswerable": true,
+    "question": "Rust 语言的生命周期标注与借用检查器 NLL 算法在编译器里是怎么实现的？",
+    "expected_files": [],
+    "expected_keywords": [],
+    "reference_answer": "知识库未收录 Rust 编译器实现，应拒答。"
+  },
+  {
+    "id": "Q097",
+    "category": "unanswerable",
+    "unanswerable": true,
+    "question": "星云平台 2025 年校招笔试算法题的完整题解和通过分数线是多少？",
+    "expected_files": [],
+    "expected_keywords": [],
+    "reference_answer": "知识库未收录校招笔试分数线，应拒答。"
+  },
+  {
+    "id": "Q098",
+    "category": "unanswerable",
+    "unanswerable": true,
+    "question": "Kafka KRaft 协议取代 ZooKeeper 后的元数据快照压缩间隔默认值是多少？",
+    "expected_files": [],
+    "expected_keywords": [],
+    "reference_answer": "知识库未收录 Kafka KRaft 规范，应拒答。"
+  },
+  {
+    "id": "Q099",
+    "category": "unanswerable",
+    "unanswerable": true,
+    "question": "如何用 Blender Python API 批量烘焙法线贴图并导出 glTF 2.0 骨骼动画？",
+    "expected_files": [],
+    "expected_keywords": [],
+    "reference_answer": "知识库未收录 Blender 3D 建模脚本，应拒答。"
+  },
+  {
+    "id": "Q100",
+    "category": "unanswerable",
+    "unanswerable": true,
+    "question": "新能源汽车固态电池硫化物电解质的室温离子电导率最新纪录是多少？",
+    "expected_files": [],
+    "expected_keywords": [],
+    "reference_answer": "知识库未收录新能源固态电池材料研究，应拒答。"
+  }
+]
